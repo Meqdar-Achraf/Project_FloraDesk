@@ -1,185 +1,336 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
     <title>FloraDesk</title>
-</head>
-<body>
-    <nav id="sideBar">
-        <h1><i class="fa-solid fa-leaf"></i>Flora<span>Desk</span></h1>
+  </head>
+  <body class="grid grid-cols-24">
+    <aside id="sideBar" class="bg-[#103f29] text-white px-7 pt-10 col-span-5">
+      <h1 class="font-bold text-2xl mb-20">
+        <i class="fa-solid fa-leaf text-[#7EE3A2]"></i>Flora<span
+          class="text-[#7EE3A2]"
+          >Desk</span
+        >
+      </h1>
 
-        <p>espace de travail</p>
-        <ul>
-            <li><a href="#Dashboard">Tableau de bord</a></li>
-            <li><a href="#inventaire">Inventaire</a></li>
-            <li><a href="">météo</a></li>
-            <li><a href="">météo</a></li>
-        </ul>
-        <div>
-            <i class="fa-brands fa-pagelines"></i>
-            <p>Un peu d’attention. Beaucoup de croissance.</p>
-            <p>Votre crèche, entre de bonnes mains.</p>
+      <p class="text-[#A4BFAD] mb-3">espace de travail</p>
+      <ul class="mb-10">
+        <li class="p-5 bg-[#2C6243] rounded-xl text-lg font-semibold">
+          <a href="#Dashboard" class="flex gap-1.5 items-center"
+            ><i class="fa-solid fa-table-cells-large text-[#B5F5CC]"></i>Tableau
+            de bord</a
+          >
+        </li>
+        <li class="p-5 rounded-xl text-lg font-semibold">
+          <a href="#weatherSection" class="flex gap-1.5 items-center"
+            ><i class="fa-regular fa-sun text-[#B5F5CC]"></i>météo</a
+          >
+        </li>
+        <li class="p-5 rounded-xl text-lg font-semibold">
+          <a href="#inventaire" class="flex gap-1.5 items-center"
+            ><i class="fa-solid fa-box-open text-[#B5F5CC]"></i>Inventaire</a
+          >
+        </li>
+        <li class="p-5 rounded-xl text-lg font-semibold">
+          <a href="#analysesBoursières" class="flex gap-1.5 items-center"
+            ><i class="fa-solid fa-bolt text-[#B5F5CC]"></i>Quick Sales</a
+          >
+        </li>
+      </ul>
+      <div class="bg-[#194A31] px-2.5 py-6">
+        <i class="fa-brands fa-pagelines text-[#A2E7B7] text-3xl"></i>
+        <p class="font-medium">Un peu d’attention. Beaucoup de croissance.</p>
+        <p class="text-[#B8D0C0] font-normal">
+          Votre crèche, entre de bonnes mains.
+        </p>
+      </div>
+    </aside>
+
+    <main class="px-10 pt-5 bg-[#F8FAF5] col-span-19">
+      <h4 class="text-[#65736A] font-medium text-sm mb-10">
+        WorkSpace/ <span>tableau de bord</span>
+      </h4>
+
+      <div id="welcomeMessage" class="mb-10">
+        <h3 class="font-bold text-2xl text-[#18382B] leading-[125%]">
+          Bienvenue sur FloraDesk
+        </h3>
+        <p class="leading-[145%] font-normal text-lg text-[#65736A]">
+          gérer votre pépinière intelligemment, en toute simplicité.
+        </p>
+      </div>
+
+      <section id="Dashboard" class="grid grid-cols-3 gap-3 mb-10">
+        <article
+          id="TotalRéférences"
+          class="border-1 rounded-xl p-2.5 flex items-center gap-5 bg-white py-4"
+        >
+          <div
+            class="flex justify-center items-center p-3.5 bg-[#EFF6EC] rounded-xl"
+          >
+            <i class="fa-solid fa-seedling text-[#14532D]"></i>
+          </div>
+          <div>
+            <h4 class="font-medium text-[#65736A] leading-[145%]">
+              Références des plantes
+            </h4>
+            <h3 class="font-semibold text-[#18382B] leading-[110%] text-2xl">
+              6
+            </h3>
+            <p class="font-normal text-[#65736A] leading-[145%]">
+              À travers 4 catégories de plantes
+            </p>
+          </div>
+        </article>
+        <article
+          id="QuantitéGlobale"
+          class="border-1 rounded-xl p-2.5 flex items-center gap-5 bg-white"
+        >
+          <div
+            class="flex justify-center items-center p-3.5 bg-[#EFF6EC] rounded-xl"
+          >
+            <i class="fa-solid fa-box-open text-[#14532D]"></i>
+          </div>
+          <div>
+            <h4 class="font-medium text-[#65736A] leading-[145%]">
+              Unités en stocke
+            </h4>
+            <h3 class="font-semibold text-[#18382B] leading-[110%] text-2xl">
+              156
+            </h3>
+            <p class="font-normal text-[#A54826] leading-[145%]">
+              2 références nécessitent une attention
+            </p>
+          </div>
+        </article>
+        <article
+          id="ValeurFinancière"
+          class="border-1 rounded-xl p-2.5 flex items-center gap-5 bg-white"
+        >
+          <div
+            class="flex justify-center items-center p-3.5 bg-[#EFF6EC] rounded-xl"
+          >
+            <i class="fa-solid fa-wallet text-[#14532D]"></i>
+          </div>
+          <div>
+            <h4 class="font-medium text-[#65736A] leading-[145%]">
+              Valeur financière totale de l'inventaire
+            </h4>
+            <h3 class="font-semibold text-[#18382B] leading-[110%] text-2xl">
+              11585 <span>DH</span>
+            </h3>
+            <p class="font-normal text-[#65736A] leading-[145%]">
+              DH · Selon le stock actuel
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section id="weatherSection" class="bg-[#EDF4E8] rounded-xl py-4 px-7 mb-5">
+        <form class="mb-5">
+          <i class="fa-solid fa-magnifying-glass relative left-10 text-[#14532D]"></i>
+          <input type="search" id="searchCity" placeholder="Rechercher une ville" class="p-2 pl-12 border-1 rounded-xl w-80 bg-white"/>
+        </form>
+        <article class="grid grid-cols-3 ">
+          <div class="col-span-1">
+            <h4 class="font-semibold text-sm text-[#14532D]"><span id="city">BENI MELLAL</span>· LIVE WEATHER</h4>
+            <div class="flex items-center gap-5 my-2">
+              <p class="font-medium text-2xl text-[#14532D] leading-[145%]">24°</p>
+              <div>
+                <h3 class="text-sm text-[#18382B] font-semibold">Sunny</h3>
+                <p class="font-normal text-sm text-[#65736A]">Feels like 25°C</p>
+              </div>
+            </div>
+            <div class="font-normal text-sm text-[#65736A] leading-[145%]">
+              <i class="fa-solid fa-wind"></i> <span>12 km/h</span>
+              <i class="fa-solid fa-droplet"></i> <span>précipitations</span>
+            </div>
+          </div>
+          <div class="col-span-2 flex items-center gap-10 bg-white px-10 rounded-2xl py-3">
+            <div class="p-2.5 rounded-full bg-[#EAF5E7]"><i class="fa-solid fa-leaf text-[#14532D]"></i></div>
+            <div>
+              <p class="font-semibold text-[#14532D] text-xl leading-[145%]">
+                Une journée ensoleillée. Accordez un peu plus d’attention à vos
+                plantes.
+              </p>
+              <p class="font-normal text-base text-[#65736A] leading-[145%]">
+                Vérifiez l’humidité du sol avant d’arroser. Éloignez les plantes
+                d’intérieur fragiles du soleil direct de l’après-midi et arrosez
+                les herbes aromatiques tôt.
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="inventaire">
+        <h2 class="font-semibold text-2xl text-[#18382B] leading-[145%]">Inventaire des plantes: <span class="font-medium text-base text-[#44634E] px-3 py-1 bg-[#E9F0E5] rounded-xl">25 pantes</span></h2>
+        <form class="flex justify-between my-10">
+          <div class="w-100 flex items-center">
+            <i class="fa-solid fa-magnifying-glass relative left-7"></i>
+            <input
+              type="search"
+              id="searchPlant"
+              placeholder="Rechercher une plante"
+              class="bg-white pl-9 border-1 py-2 rounded-xl w-100"
+              />
+          </div>
+          <select name="category" id="plantCategory" class="border-1 p-2 rounded-xl bg-white w-50">
+            <option value="all">Toutes catégories</option>
+            <option value="Aromatique">Aromatique</option>
+            <option value="Plante d'intérieur">Plante d'intérieur</option>
+            <option value="Arbre fruitier">Arbre fruitier</option>
+            <option value="Succulente">Succulente</option>
+            <option value="Plante ornementale">Plante ornementale</option>
+          </select>
+
+          <select name="tri" id="PlanteSort" class="border-1 p-2 rounded-xl bg-white w-40">
+            <option value="nameUP">Par nom A-Z</option>
+            <option value="nameDOWN">Par nom Z-A</option>
+            <option value="PrixUP">
+               Par prix croissant
+            </option>
+            <option value="PrixDOWN">
+              Par prix décroissant
+            </option>
+            <option value="Quantity">Quantité</option>
+          </select>
+          <button type="button" class="bg-[#14532D] py-2 px-10 rounded-xl text-white hover:cursor-pointer"><i class="fa-solid fa-plus"></i> Ajouter une Plante</button>
+        </form>
+        <div id="inventaire-Plantes" class="grid grid-cols-3 gap-5">
+          <article id="plantCard" class="shadow shadow-lg bg-white rounded-2xl">
+            <img src="image.webp" alt="" class="rounded-t-xl" />
+            <div class="pt-2 px-2">
+              <p class="flex justify-between font-semibold text-[#18382B] text-xl ">Aloe Vera <span class="font-medium text-[#44634E] text-base px-2 bg-[#EFF5EB] rounded-xl">Aromatique</span></p>
+              <h4 class="font-normal text-[#65736A] text-base my-2">Aloe barbadensis miller</h4>
+              <div class="flex justify-between ">
+                <p class="font-normal text-[#65736A] text-sm flex flex-col">En stocke: <span class="font-medium text-[#18382B] text-xl">25 Unités</span></p>
+                <p class="font-normal text-[#65736A] text-sm flex flex-col">Price / Unité: <span class="font-medium text-[#18382B] text-xl">50.00 DH</span></p>
+              </div>
+              <div class="my-2 grid grid-cols-3 gap-3">
+                <button type="button" class="col-span-2 bg-sky-500 rounded-xl py-2">
+                  <i class="fa-solid fa-pen"></i> Modifier
+                </button>
+                <button type="button" class="col-span-1 bg-red-500 rounded-xl py-2">
+                  <i class="fa-regular fa-trash-can"></i> supprimer
+                </button>
+              </div>
+            </div>
+          </article>
+          <article id="plantCard" class="shadow shadow-lg bg-white rounded-2xl">
+            <img src="image.webp" alt="" class="rounded-t-xl" />
+            <div class="pt-2 px-2">
+              <p class="flex justify-between font-semibold text-[#18382B] text-xl ">Aloe Vera <span class="font-medium text-[#44634E] text-base px-2 bg-[#EFF5EB] rounded-xl">Aromatique</span></p>
+              <h4 class="font-normal text-[#65736A] text-base my-2">Aloe barbadensis miller</h4>
+              <div class="flex justify-between ">
+                <p class="font-normal text-[#65736A] text-sm flex flex-col">En stocke: <span class="font-medium text-[#18382B] text-xl">25 Unités</span></p>
+                <p class="font-normal text-[#65736A] text-sm flex flex-col">Price / Unité: <span class="font-medium text-[#18382B] text-xl">50.00 DH</span></p>
+              </div>
+              <div class="my-2 grid grid-cols-3 gap-3">
+                <button type="button" class="col-span-2 bg-sky-500 rounded-xl py-2">
+                  <i class="fa-solid fa-pen"></i> Modifier
+                </button>
+                <button type="button" class="col-span-1 bg-red-500 rounded-xl py-2">
+                  <i class="fa-regular fa-trash-can"></i> supprimer
+                </button>
+              </div>
+            </div>
+          </article>
+          <article id="plantCard" class="shadow shadow-lg bg-white rounded-2xl">
+            <img src="image.webp" alt="" class="rounded-t-xl" />
+            <div class="pt-2 px-2">
+              <p class="flex justify-between font-semibold text-[#18382B] text-xl ">Aloe Vera <span class="font-medium text-[#44634E] text-base px-2 bg-[#EFF5EB] rounded-xl">Aromatique</span></p>
+              <h4 class="font-normal text-[#65736A] text-base my-2">Aloe barbadensis miller</h4>
+              <div class="flex justify-between ">
+                <p class="font-normal text-[#65736A] text-sm flex flex-col">En stocke: <span class="font-medium text-[#18382B] text-xl">25 Unités</span></p>
+                <p class="font-normal text-[#65736A] text-sm flex flex-col">Price / Unité: <span class="font-medium text-[#18382B] text-xl">50.00 DH</span></p>
+              </div>
+              <div class="my-2 grid grid-cols-3 gap-3">
+                <button type="button" class="col-span-2 bg-sky-500 rounded-xl py-2">
+                  <i class="fa-solid fa-pen"></i> Modifier
+                </button>
+                <button type="button" class="col-span-1 bg-red-500 rounded-xl py-2">
+                  <i class="fa-regular fa-trash-can"></i> supprimer
+                </button>
+              </div>
+            </div>
+          </article>
         </div>
-    </nav>
+      </section>
 
-    <main>
-        <h4>WorkSpace/ <span>tableau de bord</span></h4>
+      <section id="analysesBoursières" class="grid grid-cols-6 mt-10 gap-5 my-10 ">
+        <article id="StockStatistics" class="bg-white p-5 col-span-3 rounded-2xl shadow shadow-lg">
+          <h3 class="font-semibold text-xl text-[#18382B] ">Stock par catégorie</h3>
+          <p class="my-5 font-medium text-sm text-[#65736A]">156 Unités</p>
 
-        <div id="welcomeMessage">
-            <h3>Bienvenue sur FloraDesk</h3>
-            <p>gérer votre pépinière intelligemment, en toute simplicité.</p>
-        </div>
-
-        <section id="Dashboard">
-            <article id="TotalRéférences">
-                <i class="fa-solid fa-seedling"></i>
-                <div>
-                    <h4>Références des plantes</h4>
-                    <h3>6</h3>
-                    <p>À travers 4 catégories de plantes</p>
-                </div>
-            </article>
-            <article id="QuantitéGlobale">
-                <i class="fa-solid fa-box-open"></i>
-                <div>
-                    <h4>Unités en stocke</h4>
-                    <h3>156</h3>
-                    <p>2 références nécessitent une attention particulière</p>
-                </div>
-            </article>
-            <article id="ValeurFinancière">
-                <i class="fa-solid fa-wallet"></i>
-                <div>
-                    <h4>Valeur financière totale de l'inventaire</h4>
-                    <h3>11585 <span>DH</span></h3>
-                    <p>DH · Selon le stock actuel</p>
-                </div>
-            </article>
-        </section>
-        
-        <section id="weatherSection">
-            <form>
-              <i class="fa-solid fa-magnifying-glass"></i>
-              <input type="search" id="searchCity" placeholder="Rechercher une ville">   
-            </form>
-            <article>
-                <div>
-                <h4>Beni mellal <span>·  LIVE WEATHER</span></h4>
-                <div>
-                    <p>24°</p>
-                    <div>
-                        <h3>Sunny</h3>
-                        <p>Feels like 25°C</p>
-                    </div>
-                </div>
-                <div>
-                    <i class="fa-solid fa-wind"></i> <span>12 km/h</span> <i class="fa-solid fa-droplet"></i> <span>précipitations</span>
-                </div>
-            </div>
-            <div id="">
-                <i class="fa-solid fa-leaf"></i>
-                <div>
-                    <p>Une journée ensoleillée. Accordez un peu plus d’attention à vos plantes.</p>
-                    <p>Vérifiez l’humidité du sol avant d’arroser. Éloignez les plantes d’intérieur fragiles du soleil direct de l’après-midi et arrosez les herbes aromatiques tôt.</p>
-                </div>
-            </div>
-            </article>
-        </section>
-
-        <section id="inventaire">
-            <h2>Inventaire des plantes <span>25 pantes</span></h2>
-            <form>
-                <div>
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="search" id="searchPlant" placeholder="Rechercher une plante">  
-                </div>
-                <select name="category" id="plantCategory">
-                    <option value="all">Toutes catégories</option>
-                    <option value="Aromatique">Aromatique</option>
-                    <option value="Plante d'intérieur">Plante d'intérieur</option>
-                    <option value="Arbre fruitier">Arbre fruitier</option>
-                    <option value="Succulente">Succulente</option>
-                    <option value="Plante ornementale">Plante ornementale</option>
-                </select>
-                
-                <select name="tri" id="PlanteSort">
-                    <option value="nameUP">Nom A-Z</option>
-                    <option value="nameDOWN">Nom Z-A</option>
-                    <option value="PrixUP">Prix <i class="fa-solid fa-arrow-up-long"></i></option>
-                    <option value="PrixDOWN">Prix <i class="fa-solid fa-arrow-down-long"></i></option>
-                    <option value="Quantity">Quantité</option>
-                </select>
-                <button><i class="fa-solid fa-plus"></i> Ajouter une Plante</button>
-            </form>
-            <div id="inventaire-Plantes">
-                <article id="plantCard">
-                    <img src="" alt="">
-                    <div>
-                        <p>Aloe Vera <span>Aromatique</span></p>
-                        <h4>Aloe barbadensis miller</h4>
-                        <div>
-                            <p>En stocke: <span>25 Unités</span></p>
-                            <p>Price / Unité: <span>50.00 DH</span></p>
-                        </div>
-                        <div>
-                            <button type="button" ><i class="fa-solid fa-pen"></i> Modifier</button>
-                            <button type="button" ><i class="fa-regular fa-trash-can"></i> supprimer</button>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-    <section id="analysesBoursières">
-        <article id="StockStatistics">
-            <h3>Stock par catégorie</h3>
-            <p>156 Unités</p>
-            <div>
-                <p>Aromatique</p>
-                <p>Plante d'intérieur</p>
-                <p>Arbre fruitier</p>
-                <p>Succulente</p>
-                <p>Plante ornementale</p>
-            </div>
+          <div class="grid grid-cols-3 gap-5 items-center">
+            <p class="my-2 font-medium text-sm text-[#65736A]">Aromatique</p>
+            <div class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3 "></div>
+          </div>
+          <div class="grid grid-cols-3 gap-5 items-center">
+            <p class="my-2 font-medium text-sm text-[#65736A]">Plante d'intérieur</p>
+            <div class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
+          </div>
+          <div class="grid grid-cols-3 gap-5 items-center">
+            <p class="my-5 font-medium text-sm text-[#65736A]">Arbre fruitier</p>
+            <div class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
+          </div>
+          <div class="grid grid-cols-3 gap-5 items-center">
+            <p class="my-2 font-medium text-sm text-[#65736A]">Succulente</p>
+            <div class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
+          </div>
+          <div class="grid grid-cols-3 gap-5 items-center">
+            <p class="my-2 font-medium text-sm text-[#65736A]">Plante ornementale</p>
+            <div class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
+          </div>
         </article>
-        <article id="criticalStock">
-            <h3>Needs your attention <span>2</span></h3>
-            <p>Réapprovisionnez les plantes dont le stock est de 5 unités ou moins.</p>
+        <article id="criticalStock" class="col-span-3 bg-white">
+          <h3>Needs your attention <span>2</span></h3>
+          <p>
+            Réapprovisionnez les plantes dont le stock est de 5 unités ou moins.
+          </p>
+          <div>
+            <img src="" alt="" />
             <div>
-                <img src="" alt="">
-                <div>
-                    <div>
-                        <h4>lavender</h4>
-                        <p>Il reste 4 unités</p>
-                    </div>
-                    <button>Restocke </button>
-                </div>
+              <div>
+                <h4>lavender</h4>
+                <p>Il reste 4 unités</p>
+              </div>
+              <button>Restocke</button>
             </div>
+          </div>
+          <div>
+            <img src="" alt="" />
             <div>
-                <img src="" alt="">
-                <div>
-                    <div>
-                        <h4>lavender</h4>
-                        <p>Il reste 4 unités</p>
-                    </div>
-                    <button>Restocke </button>
-                </div>
+              <div>
+                <h4>lavender</h4>
+                <p>Il reste 4 unités</p>
+              </div>
+              <button>Restocke</button>
             </div>
-            <a href="#">Voir les stocks faibles</a>
+          </div>
+          <a href="#">Voir les stocks faibles</a>
         </article>
-        <article id="RecentActivity">
-            <h3>Stock réapprovisionné</h3>
-            <p>Aloe Vera · +24 Unité <span>12 min ago</span></p>
-            
-            <h3>Quick sale recorded</h3>
-            <p>Basil · −3 units <span>12 min ago</span></p>
-            
-            <h3>Plant details updated</h3>
-            <p>Monstera · 180.00 DH<span>1 H ago</span></p>
-        </article>
-    </section>
+        <!-- <article id="RecentActivity">
+          <h3>Stock réapprovisionné</h3>
+          <p>Aloe Vera · +24 Unité <span>12 min ago</span></p>
+
+          <h3>Quick sale recorded</h3>
+          <p>Basil · −3 units <span>12 min ago</span></p>
+
+          <h3>Plant details updated</h3>
+          <p>Monstera · 180.00 DH<span>1 H ago</span></p>
+        </article> -->
+      </section>
     </main>
-</body>
+  </body>
 </html>
