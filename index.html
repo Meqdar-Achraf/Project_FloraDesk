@@ -111,9 +111,75 @@
                     <option value="PrixDOWN">Prix <i class="fa-solid fa-arrow-down-long"></i></option>
                     <option value="Quantity">Quantité</option>
                 </select>
-                
+                <button><i class="fa-solid fa-plus"></i> Ajouter une Plante</button>
             </form>
+            <div id="inventaire-Plantes">
+                <article id="plantCard">
+                    <img src="" alt="">
+                    <div>
+                        <p>Aloe Vera <span>Aromatique</span></p>
+                        <h4>Aloe barbadensis miller</h4>
+                        <div>
+                            <p>En stocke: <span>25 Unités</span></p>
+                            <p>Price / Unité: <span>50.00 DH</span></p>
+                        </div>
+                        <div>
+                            <button type="button" ><i class="fa-solid fa-pen"></i> Modifier</button>
+                            <button type="button" ><i class="fa-regular fa-trash-can"></i> supprimer</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
         </section>
+
+    <section id="analysesBoursières">
+        <article id="StockStatistics">
+            <h3>Stock par catégorie</h3>
+            <p>156 Unités</p>
+            <div>
+                <p>Aromatique</p>
+                <p>Plante d'intérieur</p>
+                <p>Arbre fruitier</p>
+                <p>Succulente</p>
+                <p>Plante ornementale</p>
+            </div>
+        </article>
+        <article id="criticalStock">
+            <h3>Needs your attention <span>2</span></h3>
+            <p>Réapprovisionnez les plantes dont le stock est de 5 unités ou moins.</p>
+            <div>
+                <img src="" alt="">
+                <div>
+                    <div>
+                        <h4>lavender</h4>
+                        <p>Il reste 4 unités</p>
+                    </div>
+                    <button>Restocke </button>
+                </div>
+            </div>
+            <div>
+                <img src="" alt="">
+                <div>
+                    <div>
+                        <h4>lavender</h4>
+                        <p>Il reste 4 unités</p>
+                    </div>
+                    <button>Restocke </button>
+                </div>
+            </div>
+            <a href="#">Voir les stocks faibles</a>
+        </article>
+        <article id="RecentActivity">
+            <h3>Stock réapprovisionné</h3>
+            <p>Aloe Vera · +24 Unité <span>12 min ago</span></p>
+            
+            <h3>Quick sale recorded</h3>
+            <p>Basil · −3 units <span>12 min ago</span></p>
+            
+            <h3>Plant details updated</h3>
+            <p>Monstera · 180.00 DH<span>1 H ago</span></p>
+        </article>
+    </section>
     </main>
 </body>
 </html>
