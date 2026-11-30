@@ -88,7 +88,32 @@
             </article>
         </section>
 
-
+        <section id="inventaire">
+            <h2>Inventaire des plantes <span>25 pantes</span></h2>
+            <form>
+                <div>
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="searchPlant" placeholder="Rechercher une plante">  
+                </div>
+                <select name="category" id="plantCategory">
+                    <option value="all">Toutes catégories</option>
+                    <option value="Aromatique">Aromatique</option>
+                    <option value="Plante d'intérieur">Plante d'intérieur</option>
+                    <option value="Arbre fruitier">Arbre fruitier</option>
+                    <option value="Succulente">Succulente</option>
+                    <option value="Plante ornementale">Plante ornementale</option>
+                </select>
+                
+                <select name="tri" id="PlanteSort">
+                    <option value="nameUP">Nom A-Z</option>
+                    <option value="nameDOWN">Nom Z-A</option>
+                    <option value="PrixUP">Prix <i class="fa-solid fa-arrow-up-long"></i></option>
+                    <option value="PrixDOWN">Prix <i class="fa-solid fa-arrow-down-long"></i></option>
+                    <option value="Quantity">Quantité</option>
+                </select>
+                
+            </form>
+        </section>
     </main>
 </body>
 </html>
