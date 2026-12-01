@@ -1,6 +1,10 @@
 getdata()
 const cradContainer = document.getElementById('inventaire-Plantes')
 const TotalReferences = document.getElementById('TotalReferences')
+const QuantityGlobale = document.getElementById('QuantityGlobale')
+const ValeurFinanciere = document.getElementById('ValeurFinanciere')
+const searchPlantInput = document.getElementById('searchPlant')
+
 // recuperation des donnees
 async function getdata(){
 await fetch("../data/plants.json")
@@ -11,6 +15,9 @@ await fetch("../data/plants.json")
         displayPlantsCard(data.plants)
         console.log(data.plants[1])
         displayReference(data.plants)
+        displayQuantityGlobale(data.plants)
+        displayValeurFinanciere(data.plants)
+        RacherchePlante(data.plants)
     })
     .catch((error)=>console.error(error.message))
 }
@@ -102,8 +109,40 @@ function CardButton(plant){
     return buttonsContainer
 }
 
+// display statistics
 function displayReference(data){
     const NombreReference = new Set(data.map(plant => plant.id))
     TotalReferences.textContent = NombreReference.size
-    // return NombreReference.size;
 }
+
+function displayQuantityGlobale(data){
+    const quantity = data.reduce((cum , plant)=> cum + plant.quantity , 0)
+    QuantityGlobale.textContent = quantity
+}
+function displayValeurFinanciere(data){
+    const inventoryValue = data.reduce((value, plant)=> value + (plant.quantity * plant.price), 0)
+    ValeurFinanciere.textContent = `${inventoryValue} DH`
+}
+
+// display weather 
+// async function getWeather(){
+//     const response = await fetch('https://open-meteo.com/en/docs?latitude=33.5883&longitude=-7.6114&hourly=wind_speed_10m#location_and_time')
+//     if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`)
+//     // const data = await response.json()
+//     console.log(response)
+//     // console.log(data)
+// } 
+// getWeather()
+
+
+// recherche , filrage , tri
+function RacherchePlante(Plants){
+    searchPlantInput.addEventListener('input', event=>{
+        const searchResult = Plants.filter(plant => plant.name.toLowerCase().includes(event.target.value) || plant.scientificName.toLowerCase().includes(event.target.value)) 
+        if(!searchResult.length) console.log('nothing')
+        cradContainer.replaceChildren()
+        displayPlantsCard(searchResult)
+        console.log(searchResult)
+    })
+}
+
