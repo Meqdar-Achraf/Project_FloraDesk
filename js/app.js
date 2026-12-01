@@ -6,7 +6,12 @@ const ValeurFinanciere = document.getElementById('ValeurFinanciere')
 const searchPlantInput = document.getElementById('searchPlant')
 const Categoryfilter = document.getElementById('plantCategory')
 const SortBy = document.getElementById('PlanteSort')
+const modal = document.getElementById('Modal')
+const formulaire = document.getElementById('plantInformation')
+const AddButton = document.getElementById('AddPlant')
+const checkBoxes = document.querySelectorAll('.checkboxIput')
 
+let plants = []
 
 // recuperation des donnees
 async function getdata(){
@@ -14,15 +19,16 @@ await fetch("../data/plants.json")
     .then(response => {
         if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`)
         return response.json()})
-    .then(data => {
-        displayPlantsCard(data.plants)
-        console.log(data.plants[1])
-        displayReference(data.plants)
-        displayQuantityGlobale(data.plants)
-        displayValeurFinanciere(data.plants)
-        RacherchePlante(data.plants)
-        categoryFilter(data.plants)
-        selectSortType(data.plants)
+    .then(data => { plants = [...data.plants]; return plants})
+    .then(plants => {
+        console.log(plants[1])
+        displayPlantsCard(plants)
+        displayReference(plants)
+        displayQuantityGlobale(plants)
+        displayValeurFinanciere(plants)
+        RacherchePlante(plants)
+        categoryFilter(plants)
+        selectSortType(plants)
     })
     .catch((error)=>console.error(error.message))
 }
@@ -62,7 +68,7 @@ function CardInfo(plant){
     PlantScientificName.textContent = `${plant.scientificName}`
 
     PlantName.appendChild(PlantCategory)
-    divInfo.append(PlantName, PlantCategory)
+    divInfo.append(PlantName, PlantScientificName)
     PlantInfo.append(divInfo, PlantStockInfo(plant), CardButton(plant))
     return PlantInfo
 }
@@ -99,13 +105,13 @@ function CardButton(plant){
     buttonsContainer.classList.add('my-4', 'grid', 'grid-cols-3', 'gap-3')
 
     const ModifyButton = document.createElement('button')
-    ModifyButton.classList.add('col-span-2', 'bg-sky-500', 'rounded-xl', 'py-2', 'font-semibold')
+    ModifyButton.classList.add('col-span-2', 'bg-sky-500', 'rounded-xl', 'py-2', 'font-semibold', 'modPlant')
     ModifyButton.setAttribute('type', 'button')
     ModifyButton.setAttribute('data-plant', `${plant.id}`)
     ModifyButton.textContent = 'Modifier'
     
     const deleteButtons = document.createElement('button')
-    deleteButtons.classList.add('col-span-1', 'bg-red-500', 'rounded-xl', 'py-2', 'font-semibold')
+    deleteButtons.classList.add('col-span-1', 'bg-red-500', 'rounded-xl', 'py-2', 'font-semibold', 'delPlant')
     deleteButtons.setAttribute('type', 'button')
     deleteButtons.setAttribute('data-plant', `${plant.id}`)
     deleteButtons.textContent = 'supprimer'
@@ -216,3 +222,60 @@ function QuantitySort(plants){
     cradContainer.replaceChildren()
     displayPlantsCard(plants)
 }
+
+
+// show && close modal
+function closeModal(button){
+    document.getElementById(button).addEventListener('click', ()=>{
+        modal.classList.add('hidden')
+    })
+}
+function openModal(button){
+    document.getElementById(button).addEventListener('click', event=>{
+        modal.classList.remove('hidden')
+    })
+}
+openModal('AjouterPlante')
+closeModal('cancel')
+closeModal('AddPlant')
+closeModal('closeModal')
+
+// ajouter plante
+function NewPlant(){
+    const nouvellePlante = {}
+    nouvellePlante.name = formulaire.PlantName.value
+    nouvellePlante.scientificName = formulaire.ScientificName.value
+    nouvellePlante.category = formulaire.selectCategory.value
+    nouvellePlante.price = Number(formulaire.Prixunitaire.value)
+    nouvellePlante.quantity = formulaire.Quantity.value
+    nouvellePlante.image = formulaire.imageUrl
+    nouvellePlante.exposition = selectExposition()
+    console.log(nouvellePlante)
+    return nouvellePlante
+}
+
+AddButton.addEventListener('click', ()=>{
+    plants.push(NewPlant())
+    displayPlantsCard(plants)
+})
+
+selectExposition()
+function selectExposition(){
+    checkBoxes.forEach(checkboxe=>{
+        checkboxe.addEventListener('change', event=>{
+            removestyle()
+            if(event.target.checked){
+                event.target.nextElementSibling.classList.add('bg-[#EDF5E8]', 'border-2', 'font-bold', 'text-base')
+                return event.target.value
+            }
+        })  
+    }) 
+}
+function removestyle(){
+    checkBoxes.forEach(checkboxe=>{
+        checkboxe.nextElementSibling.classList.remove('bg-[#EDF5E8]', 'border-2', 'font-bold', 'text-base')
+    })
+}
+
+// suppression du card
+
