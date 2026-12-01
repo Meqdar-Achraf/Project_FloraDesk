@@ -4,6 +4,9 @@ const TotalReferences = document.getElementById('TotalReferences')
 const QuantityGlobale = document.getElementById('QuantityGlobale')
 const ValeurFinanciere = document.getElementById('ValeurFinanciere')
 const searchPlantInput = document.getElementById('searchPlant')
+const Categoryfilter = document.getElementById('plantCategory')
+const SortBy = document.getElementById('PlanteSort')
+
 
 // recuperation des donnees
 async function getdata(){
@@ -18,6 +21,8 @@ await fetch("../data/plants.json")
         displayQuantityGlobale(data.plants)
         displayValeurFinanciere(data.plants)
         RacherchePlante(data.plants)
+        categoryFilter(data.plants)
+        selectSortType(data.plants)
     })
     .catch((error)=>console.error(error.message))
 }
@@ -138,7 +143,7 @@ function displayValeurFinanciere(data){
 // recherche , filrage , tri
 function RacherchePlante(Plants){
     searchPlantInput.addEventListener('input', event=>{
-        const searchResult = Plants.filter(plant => plant.name.toLowerCase().includes(event.target.value) || plant.scientificName.toLowerCase().includes(event.target.value)) 
+        const searchResult = Plants.filter(plant => plant.name.toLowerCase().includes(event.target.value.toLowerCase()) || plant.scientificName.toLowerCase().includes(event.target.value.toLowerCase())) 
         if(!searchResult.length) console.log('nothing')
         cradContainer.replaceChildren()
         displayPlantsCard(searchResult)
@@ -146,3 +151,68 @@ function RacherchePlante(Plants){
     })
 }
 
+function categoryFilter(plants){
+    Categoryfilter.addEventListener('change', event=>{
+        const filterResult = plants.filter(plant => {
+                if(event.target.value === 'all') return plants
+                return plant.category.toLowerCase() == (event.target.value.toLowerCase())
+            })
+        if(!filterResult.length) console.log('nothing')
+        cradContainer.replaceChildren()
+        displayPlantsCard(filterResult)
+        console.log(filterResult)
+    })
+}
+
+function selectSortType(plants){
+    SortBy.addEventListener('change',event=>{
+        switch (event.target.value){
+            case 'nameUP':
+                namesortA_Z(plants)
+                break;
+            case 'nameDOWN':
+                namesortZ_A(plants)
+                break;
+            case 'PrixUP':
+                priceSortUP(plants)
+                break;
+            case 'PrixDOWN':
+                priceSortDAWN(plants)
+                break;
+            case 'Quantity':
+                QuantitySort(plants)
+                break;
+            default:
+                    // cradContainer.replaceChildren()
+                    // displayPlantsCard(plants)
+                    break;
+
+        }
+    })
+}
+function namesortA_Z(plants){
+    plants.sort((PlantA, PlantB) => PlantA.name.localeCompare(PlantB.name))
+        cradContainer.replaceChildren()
+
+    displayPlantsCard(plants)
+}
+function namesortZ_A(plants){
+    plants.sort((PlantA, PlantB) => PlantA.name.localeCompare(PlantB.name)).reverse()
+    cradContainer.replaceChildren()
+    displayPlantsCard(plants)
+}
+function priceSortUP(plants){
+    plants.sort((PlantA, PlantB) => PlantA.price - PlantB.price)
+    cradContainer.replaceChildren()
+    displayPlantsCard(plants)
+}
+function priceSortDAWN(plants){
+    plants.sort((PlantA, PlantB) => PlantB.price - PlantA.price)
+    cradContainer.replaceChildren()
+    displayPlantsCard(plants)
+}
+function QuantitySort(plants){
+    plants.sort((PlantA, PlantB) => PlantA.quantity - PlantB.quantity)
+    cradContainer.replaceChildren()
+    displayPlantsCard(plants)
+}
