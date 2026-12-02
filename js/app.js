@@ -12,6 +12,8 @@ const AddButton = document.getElementById('AddPlant')
 const checkBoxes = document.querySelectorAll('.checkboxIput')
 
 let plants = []
+let idPlant
+
 
 // recuperation des donnees
 async function getdata(){
@@ -23,12 +25,12 @@ await fetch("../data/plants.json")
     .then(plants => {
         console.log(plants[1])
         displayPlantsCard(plants)
-        displayReference(plants)
-        displayQuantityGlobale(plants)
-        displayValeurFinanciere(plants)
         RacherchePlante(plants)
         categoryFilter(plants)
         selectSortType(plants)
+        // displayReference(plants)
+        // displayQuantityGlobale(plants)
+        // displayValeurFinanciere(plants)
     })
     .catch((error)=>console.error(error.message))
 }
@@ -40,6 +42,10 @@ function displayPlantsCard(data){
         article.append(Cardimage(plant), CardInfo(plant))
         cradContainer.appendChild(article)
     });
+    deletevent(data)
+    displayReference(data)
+    displayQuantityGlobale(data)
+    displayValeurFinanciere(data)
 }
 
 function Cardimage(plant){
@@ -105,13 +111,13 @@ function CardButton(plant){
     buttonsContainer.classList.add('my-4', 'grid', 'grid-cols-3', 'gap-3')
 
     const ModifyButton = document.createElement('button')
-    ModifyButton.classList.add('col-span-2', 'bg-sky-500', 'rounded-xl', 'py-2', 'font-semibold', 'modPlant')
+    ModifyButton.classList.add('col-span-2', 'bg-sky-500', 'rounded-xl', 'py-2', 'font-semibold', 'modPlant', 'cursor-pointer')
     ModifyButton.setAttribute('type', 'button')
     ModifyButton.setAttribute('data-plant', `${plant.id}`)
     ModifyButton.textContent = 'Modifier'
     
     const deleteButtons = document.createElement('button')
-    deleteButtons.classList.add('col-span-1', 'bg-red-500', 'rounded-xl', 'py-2', 'font-semibold', 'delPlant')
+    deleteButtons.classList.add('col-span-1', 'bg-red-500', 'rounded-xl', 'py-2', 'font-semibold', 'delPlant', 'cursor-pointer')
     deleteButtons.setAttribute('type', 'button')
     deleteButtons.setAttribute('data-plant', `${plant.id}`)
     deleteButtons.textContent = 'supprimer'
@@ -122,8 +128,7 @@ function CardButton(plant){
 
 // display statistics
 function displayReference(data){
-    const NombreReference = new Set(data.map(plant => plant.id))
-    TotalReferences.textContent = NombreReference.size
+    TotalReferences.textContent = data.length
 }
 
 function displayQuantityGlobale(data){
@@ -153,7 +158,6 @@ function RacherchePlante(Plants){
         if(!searchResult.length) console.log('nothing')
         cradContainer.replaceChildren()
         displayPlantsCard(searchResult)
-        console.log(searchResult)
     })
 }
 
@@ -166,7 +170,6 @@ function categoryFilter(plants){
         if(!filterResult.length) console.log('nothing')
         cradContainer.replaceChildren()
         displayPlantsCard(filterResult)
-        console.log(filterResult)
     })
 }
 
@@ -247,10 +250,9 @@ function NewPlant(){
     nouvellePlante.scientificName = formulaire.ScientificName.value
     nouvellePlante.category = formulaire.selectCategory.value
     nouvellePlante.price = Number(formulaire.Prixunitaire.value)
-    nouvellePlante.quantity = formulaire.Quantity.value
+    nouvellePlante.quantity = Number(formulaire.Quantity.value)
     nouvellePlante.image = formulaire.imageUrl
     nouvellePlante.exposition = selectExposition()
-    console.log(nouvellePlante)
     return nouvellePlante
 }
 
@@ -278,4 +280,28 @@ function removestyle(){
 }
 
 // suppression du card
+function deletevent(plants){
+    const deleteButtons = document.querySelectorAll('.delPlant')
+    deleteButtons.forEach(button=>{
+       button.addEventListener('click', event =>{
+        idPlant = event.target.dataset.plant
+            // deletePlant(plants)
+    const index = plants.findIndex(plant => plant.id === idPlant)
+    plants.splice(index, 1)
+    cradContainer.replaceChildren()
+    displayPlantsCard(plants)
+        }) 
+    })
+}
+
+function deletePlant(plants){
+    const index = plants.findIndex(plant => plant.id === idPlant)
+    plants.splice(index, 1)
+    cradContainer.replaceChildren()
+    displayPlantsCard(plants)
+    // displayReference(plants)
+    // displayQuantityGlobale(plants)
+    // displayValeurFinanciere(plants)
+    
+}
 
