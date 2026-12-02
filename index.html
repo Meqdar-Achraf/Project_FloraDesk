@@ -357,13 +357,14 @@
         </article> -->
       </section>
 
-      <section id="Modal" class="hidden right-0 m-2 p-10 border-1 rounded-2xl md:w-[70vw] lg:w-[50vw] md:right-30 lg:right-70 absolute bg-white top-20">
+      <dialog id="Modal" class=" right-0 m-[auto] p-10 border-1 rounded-2xl  bg-white">
         <div class="flex justify-between">
             <p class="text-base font-semibold text-[#14532D]"><i class="fa-solid fa-leaf text-[#14532D]"></i> · Inventaire</p>
             <button id="closeModal" type="button" class="cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
             
         </div>
-        <h2 class="font-bold text-3xl text-[#18382B] mt-5">Ajouter une nouvelle plante</h2>
+        <h2 id="AddTitle" class="font-bold text-3xl text-[#18382B] mt-5">Ajouter une nouvelle plante</h2>
+        <h2 id="ModifyTitle" class="hidden font-bold text-3xl text-[#18382B] mt-5">Modifier la plante</h2>
         <p class="font-normal text-xl text-[#65736A] mt-2 mb-8">Un petit détail maintenant. Un inventaire plus sain par la suite.</p>
 
         <form id="plantInformation" class="flex flex-col">
@@ -403,15 +404,16 @@
                 <label class="font-medium text-[#18382B] text-base" for="Prixunitaire">Prix ​​unitaire (DH):</label>
                 <input class="py-2 pl-5 rounded-xl border-1 mb-5 " type="text" id="Prixunitaire" placeholder="0.00">                    
 
-                <label class="font-medium text-[#18382B] text-base" for="imageUrl">URL de l’image (facultatif)</label>
-                <input type="url" class="py-2 pl-5 rounded-xl border-1 mb-5 " id="imageUrl" placeholder="https://example.com/plant.jpg">                
+                <label class="font-medium text-[#18382B] text-base" for="image">URL de l’image (facultatif)</label>
+                <input type="text" class="py-2 pl-5 rounded-xl border-1 mb-5 " id="image" placeholder="https://example.com/plant.jpg">                
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 <button class="lg:col-span-1 bg-gray-200 py-2.5 rounded-xl font-semibold text-xl cursor-pointer" type="button" id="cancel">Annuler</button>
-                <button class="lg:col-span-2 bg-red-500 py-2.5 rounded-xl font-semibold text-xl text-white cursor-pointer" type="button" id="AddPlant">Ajouter</button>
+                <button class="lg:col-span-2 bg-sky-500 py-2.5 rounded-xl font-semibold text-xl text-white cursor-pointer" type="button" id="AddPlant">Ajouter</button>
+                <button class="hidden lg:col-span-2 bg-yellow-500 py-2.5 rounded-xl font-semibold text-xl text-white cursor-pointer" type="button" id="Modifier">Modiffier</button>
             </div>
         </form>
-      </section>
+      </dialog>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
     <script src="js/app.js" type="module"></script>
