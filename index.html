@@ -14,16 +14,21 @@
     <title>FloraDesk</title>
   </head>
   <body class="lg:grid lg:grid-cols-24">
-    <aside id="sideBar" class="bg-[#103f29] text-white px-7 py-2 lg:pt-10 lg:col-span-5 flex justify-between items-center lg:block">
+    <aside
+      id="sideBar"
+      class="bg-[#103f29] text-white px-7 py-2 lg:pt-10 lg:col-span-5 flex justify-between items-center lg:block"
+    >
       <h1 class="font-bold text-2xl lg:mb-20">
         <i class="fa-solid fa-leaf text-[#7EE3A2]"></i>Flora<span
           class="text-[#7EE3A2]"
           >Desk</span
         >
       </h1>
-      <button type="button" id="menu" class="hover:cursor-pointer lg:hidden"><i class="fa-solid fa-bolt"></i></button>
+      <button type="button" id="menu" class="hover:cursor-pointer lg:hidden">
+        <i class="fa-solid fa-bolt"></i>
+      </button>
 
-      <p class=" hidden lg:block text-[#A4BFAD] mb-3">espace de travail</p>
+      <p class="hidden lg:block text-[#A4BFAD] mb-3">espace de travail</p>
       <ul class="mb-10 hidden lg:block">
         <li class="p-5 bg-[#2C6243] rounded-xl text-lg font-semibold">
           <a href="#Dashboard" class="flex gap-1.5 items-center"
@@ -47,7 +52,7 @@
           >
         </li>
       </ul>
-      <div  class="hidden lg:block bg-[#194A31] px-2.5 py-6">
+      <div class="hidden lg:block bg-[#194A31] px-2.5 py-6">
         <i class="fa-brands fa-pagelines text-[#A2E7B7] text-3xl"></i>
         <p class="font-medium">Un peu d’attention. Beaucoup de croissance.</p>
         <p class="text-[#B8D0C0] font-normal">
@@ -70,9 +75,11 @@
         </p>
       </div>
 
-      <section id="Dashboard" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mb-10">
+      <section
+        id="Dashboard"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mb-10"
+      >
         <article
-          id="TotalRéférences"
           class="border-1 rounded-xl p-2.5 flex items-center gap-5 bg-white py-4"
         >
           <div
@@ -84,16 +91,16 @@
             <h4 class="font-medium text-[#65736A] leading-[145%]">
               Références des plantes
             </h4>
-            <h3 class="font-semibold text-[#18382B] leading-[110%] text-2xl">
-              6
-            </h3>
+            <h3
+              id="TotalReferences"
+              class="font-semibold text-[#18382B] leading-[110%] text-2xl"
+            ></h3>
             <p class="font-normal text-[#65736A] leading-[145%]">
-              À travers 4 catégories de plantes
+              À travers 5 catégories de plantes
             </p>
           </div>
         </article>
         <article
-          id="QuantitéGlobale"
           class="border-1 rounded-xl p-2.5 flex items-center gap-5 bg-white"
         >
           <div
@@ -105,16 +112,16 @@
             <h4 class="font-medium text-[#65736A] leading-[145%]">
               Unités en stocke
             </h4>
-            <h3 class="font-semibold text-[#18382B] leading-[110%] text-2xl">
-              156
-            </h3>
+            <h3
+              id="QuantityGlobale"
+              class="font-semibold text-[#18382B] leading-[110%] text-2xl"
+            ></h3>
             <p class="font-normal text-[#A54826] leading-[145%]">
               2 références nécessitent une attention
             </p>
           </div>
         </article>
         <article
-          id="ValeurFinancière"
           class="border-1 rounded-xl p-2.5 flex items-center gap-5 bg-white"
         >
           <div
@@ -126,9 +133,10 @@
             <h4 class="font-medium text-[#65736A] leading-[145%]">
               Valeur financière totale de l'inventaire
             </h4>
-            <h3 class="font-semibold text-[#18382B] leading-[110%] text-2xl">
-              11585 <span>DH</span>
-            </h3>
+            <h3
+              id="ValeurFinanciere"
+              class="font-semibold text-[#18382B] leading-[110%] text-2xl"
+            ></h3>
             <p class="font-normal text-[#65736A] leading-[145%]">
               DH · Selon le stock actuel
             </p>
@@ -136,18 +144,32 @@
         </article>
       </section>
 
-      <section id="weatherSection" class="bg-[#EDF4E8] rounded-xl py-4 px-7 mb-5">
+      <section
+        id="weatherSection"
+        class="bg-[#EDF4E8] rounded-xl py-4 px-7 mb-5"
+      >
         <form class="mb-5">
-          <input type="search" id="searchCity" placeholder="Rechercher une ville" class="p-2 pl-7 border-1 rounded-xl w-80 bg-white"/>
+          <input
+            type="search"
+            id="searchCity"
+            placeholder="Rechercher une ville"
+            class="p-2 pl-7 border-1 rounded-xl w-80 bg-white"
+          />
         </form>
         <article class="grid grid-cols-1 lg:grid-cols-3 lg:items-center">
           <div class="lg:col-span-1 mb-5 lg:mb-0">
-            <h4 class="font-semibold text-sm text-[#14532D]"><span id="city">BENI MELLAL</span>· LIVE WEATHER</h4>
+            <h4 class="font-semibold text-sm text-[#14532D]">
+              <span id="city">BENI MELLAL</span>· LIVE WEATHER
+            </h4>
             <div class="flex items-center gap-5 my-2">
-              <p class="font-medium text-2xl text-[#14532D] leading-[145%]">24°</p>
+              <p class="font-medium text-2xl text-[#14532D] leading-[145%]">
+                24°
+              </p>
               <div>
                 <h3 class="text-sm text-[#18382B] font-semibold">Sunny</h3>
-                <p class="font-normal text-sm text-[#65736A]">Feels like 25°C</p>
+                <p class="font-normal text-sm text-[#65736A]">
+                  Feels like 25°C
+                </p>
               </div>
             </div>
             <div class="font-normal text-sm text-[#65736A] leading-[145%]">
@@ -155,8 +177,12 @@
               <i class="fa-solid fa-droplet"></i> <span>précipitations</span>
             </div>
           </div>
-          <div class="lg:col-span-2 lg:flex lg:items-center gap-10 bg-white px-5 lg:px-10 rounded-2xl py-3">
-            <div class="p-2.5 rounded-full bg-[#EAF5E7] w-10"><i class="fa-solid fa-leaf text-[#14532D]"></i></div>
+          <div
+            class="lg:col-span-2 lg:flex lg:items-center gap-10 bg-white px-5 lg:px-10 rounded-2xl py-3"
+          >
+            <div class="p-2.5 rounded-full bg-[#EAF5E7] w-10">
+              <i class="fa-solid fa-leaf text-[#14532D]"></i>
+            </div>
             <div>
               <p class="font-semibold text-[#14532D] text-xl leading-[145%]">
                 Une journée ensoleillée. Accordez un peu plus d’attention à vos
@@ -173,17 +199,29 @@
       </section>
 
       <section id="inventaire">
-        <h2 class="font-semibold text-2xl text-[#18382B] leading-[145%]">Inventaire des plantes: <span class="font-medium text-base text-[#44634E] px-3 py-1 bg-[#E9F0E5] rounded-xl">25 pantes</span></h2>
-        <form class=" my-10 grid gap-5 grid-cols-1 md:grid-cols-6 lg:grid-cols-12">
+        <h2 class="font-semibold text-2xl text-[#18382B] leading-[145%]">
+          Inventaire des plantes:
+          <span
+            class="font-medium text-base text-[#44634E] px-3 py-1 bg-[#E9F0E5] rounded-xl"
+            >25 pantes</span
+          >
+        </h2>
+        <form
+          class="my-10 grid gap-5 grid-cols-1 md:grid-cols-6 lg:grid-cols-12"
+        >
           <!-- <div class="md:col-span-4 lg:col-span-5"> -->
-            <input
-              type="search"
-              id="searchPlant"
-              placeholder="Rechercher une plante"
-              class="bg-white pl-9 border-1 py-2 rounded-xl md:col-span-4 lg:col-span-5"
-              />
+          <input
+            type="search"
+            id="searchPlant"
+            placeholder="Rechercher une plante"
+            class="bg-white pl-9 border-1 py-2 rounded-xl md:col-span-4 lg:col-span-5"
+          />
           <!-- </div> -->
-          <select name="category" id="plantCategory" class="border-1 p-2 rounded-xl bg-white md:col-span-2 lg:col-span-2">
+          <select
+            name="category"
+            id="plantCategory"
+            class="border-1 p-2 rounded-xl bg-white md:col-span-2 lg:col-span-2"
+          >
             <option value="all">Toutes catégories</option>
             <option value="Aromatique">Aromatique</option>
             <option value="Plante d'intérieur">Plante d'intérieur</option>
@@ -192,96 +230,60 @@
             <option value="Plante ornementale">Plante ornementale</option>
           </select>
 
-          <select name="tri" id="PlanteSort" class="border-1 p-2 rounded-xl bg-white md:col-span-3  lg:col-span-2">
+          <select
+            name="tri"
+            id="PlanteSort"
+            class="border-1 p-2 rounded-xl bg-white md:col-span-3 lg:col-span-2"
+          >
             <option value="default">Tri par</option>
             <option value="nameUP">Par nom A-Z</option>
             <option value="nameDOWN">Par nom Z-A</option>
-            <option value="PrixUP">
-               Par prix croissant
-            </option>
-            <option value="PrixDOWN">
-              Par prix décroissant
-            </option>
+            <option value="PrixUP">Par prix croissant</option>
+            <option value="PrixDOWN">Par prix décroissant</option>
             <option value="Quantity">Quantité</option>
           </select>
-          <button type="button" class="bg-[#14532D] px-10 py-3 rounded-xl text-white hover:cursor-pointer md:col-span-3 lg:col-span-3 lg:px-2"><i class="fa-solid fa-plus"></i> Ajouter une Plante</button>
+          <button
+          id="AjouterPlante"
+            type="button"
+            class="bg-[#14532D] px-10 py-3 rounded-xl text-white hover:cursor-pointer md:col-span-3 lg:col-span-3 lg:px-2"
+          >
+            <i class="fa-solid fa-plus"></i> Ajouter une Plante
+          </button>
         </form>
-        <div id="inventaire-Plantes" class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          <article id="plantCard" class="shadow shadow-lg bg-white rounded-2xl">
-            <img src="image.webp" alt="" class="rounded-t-xl" />
-            <div class="pt-2 px-2">
-              <p class="flex justify-between font-semibold text-[#18382B] text-xl ">Aloe Vera <span class="font-medium text-[#44634E] text-base px-2 bg-[#EFF5EB] rounded-xl">Aromatique</span></p>
-              <h4 class="font-normal text-[#65736A] text-base my-2">Aloe barbadensis miller</h4>
-              <div class="flex justify-between ">
-                <p class="font-normal text-[#65736A] text-sm flex flex-col">En stocke: <span class="font-medium text-[#18382B] text-xl">25 Unités</span></p>
-                <p class="font-normal text-[#65736A] text-sm flex flex-col">Price / Unité: <span class="font-medium text-[#18382B] text-xl">50.00 DH</span></p>
-              </div>
-              <div class="my-4 grid grid-cols-3 gap-3">
-                <button type="button" class="col-span-2 bg-sky-500 rounded-xl py-2">
-                  <i class="fa-solid fa-pen"></i> Modifier
-                </button>
-                <button type="button" class="col-span-1 bg-red-500 rounded-xl py-2">
-                  <i class="fa-regular fa-trash-can"></i> supprimer
-                </button>
-              </div>
-            </div>
-          </article>
-          <article id="plantCard" class="shadow shadow-lg bg-white rounded-2xl">
-            <img src="image.webp" alt="" class="rounded-t-xl" />
-            <div class="pt-2 px-2">
-              <p class="flex justify-between font-semibold text-[#18382B] text-xl ">Aloe Vera <span class="font-medium text-[#44634E] text-base px-2 bg-[#EFF5EB] rounded-xl">Aromatique</span></p>
-              <h4 class="font-normal text-[#65736A] text-base my-2">Aloe barbadensis miller</h4>
-              <div class="flex justify-between ">
-                <p class="font-normal text-[#65736A] text-sm flex flex-col">En stocke: <span class="font-medium text-[#18382B] text-xl">25 Unités</span></p>
-                <p class="font-normal text-[#65736A] text-sm flex flex-col">Price / Unité: <span class="font-medium text-[#18382B] text-xl">50.00 DH</span></p>
-              </div>
-              <div class="my-2 grid grid-cols-3 gap-3">
-                <button type="button" class="col-span-2 bg-sky-500 rounded-xl py-2">
-                  <i class="fa-solid fa-pen"></i> Modifier
-                </button>
-                <button type="button" class="col-span-1 bg-red-500 rounded-xl py-2">
-                  <i class="fa-regular fa-trash-can"></i> supprimer
-                </button>
-              </div>
-            </div>
-          </article>
-          <article id="plantCard" class="shadow shadow-lg bg-white rounded-2xl">
-            <img src="image.webp" alt="" class="rounded-t-xl" />
-            <div class="pt-2 px-2">
-              <p class="flex justify-between font-semibold text-[#18382B] text-xl ">Aloe Vera <span class="font-medium text-[#44634E] text-base px-2 bg-[#EFF5EB] rounded-xl">Aromatique</span></p>
-              <h4 class="font-normal text-[#65736A] text-base my-2">Aloe barbadensis miller</h4>
-              <div class="flex justify-between ">
-                <p class="font-normal text-[#65736A] text-sm flex flex-col">En stocke: <span class="font-medium text-[#18382B] text-xl">25 Unités</span></p>
-                <p class="font-normal text-[#65736A] text-sm flex flex-col">Price / Unité: <span class="font-medium text-[#18382B] text-xl">50.00 DH</span></p>
-              </div>
-              <div class="my-2 grid grid-cols-3 gap-3">
-                <button type="button" class="col-span-2 bg-sky-500 rounded-xl py-2">
-                  <i class="fa-solid fa-pen"></i> Modifier
-                </button>
-                <button type="button" class="col-span-1 bg-red-500 rounded-xl py-2">
-                  <i class="fa-regular fa-trash-can"></i> supprimer
-                </button>
-              </div>
-            </div>
-          </article>
+        <div
+          id="inventaire-Plantes"
+          class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
+        >
         </div>
       </section>
 
-      <section id="analysesBoursières" class="grid grid-cols-1 lg:grid-cols-2 mt-10 gap-5 my-10 ">
-        <article id="StockStatistics" class="bg-white p-5  rounded-2xl shadow shadow-lg">
-          <h3 class="font-semibold text-xl text-[#18382B] ">Stock par catégorie</h3>
+      <section
+        id="analysesBoursières"
+        class="grid grid-cols-1 lg:grid-cols-2 mt-10 gap-5 my-10"
+      >
+        <article
+          id="StockStatistics"
+          class="bg-white p-5 rounded-2xl shadow shadow-lg"
+        >
+          <h3 class="font-semibold text-xl text-[#18382B]">
+            Stock par catégorie
+          </h3>
           <p class="my-5 font-medium text-sm text-[#65736A]">156 Unités</p>
 
           <div class="grid grid-cols-3 gap-5 items-center">
             <p class="my-2 font-medium text-sm text-[#65736A]">Aromatique</p>
-            <div class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3 "></div>
-          </div>
-          <div class="grid grid-cols-3 gap-5 items-center">
-            <p class="my-2 font-medium text-sm text-[#65736A]">Plante d'intérieur</p>
             <div class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
           </div>
           <div class="grid grid-cols-3 gap-5 items-center">
-            <p class="my-5 font-medium text-sm text-[#65736A]">Arbre fruitier</p>
+            <p class="my-2 font-medium text-sm text-[#65736A]">
+              Plante d'intérieur
+            </p>
+            <div class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
+          </div>
+          <div class="grid grid-cols-3 gap-5 items-center">
+            <p class="my-5 font-medium text-sm text-[#65736A]">
+              Arbre fruitier
+            </p>
             <div class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
           </div>
           <div class="grid grid-cols-3 gap-5 items-center">
@@ -289,36 +291,59 @@
             <div class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
           </div>
           <div class="grid grid-cols-3 gap-5 items-center">
-            <p class="my-2 font-medium text-sm text-[#65736A]">Plante ornementale</p>
+            <p class="my-2 font-medium text-sm text-[#65736A]">
+              Plante ornementale
+            </p>
             <div class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
           </div>
         </article>
-        <article id="criticalStock" class=" bg-white">
-          <h3>Needs your attention <span>2</span></h3>
-          <p>
+        <article
+          id="criticalStock"
+          class="bg-white p-5 rounded-2xl shadow shadow-lg"
+        >
+          <h3 class="font-semibold text-xl text-[#18382B]">
+            Needs your attention
+            <span
+              class="font-medium text-sm text-red-500 bg-red-100 p-2 px-3 rounded-full"
+              >2</span
+            >
+          </h3>
+          <p class="my-5 font-medium text-sm text-[#65736A]">
             Réapprovisionnez les plantes dont le stock est de 5 unités ou moins.
           </p>
           <div>
             <img src="" alt="" />
-            <div>
+            <div class="flex justify-between items-center">
               <div>
-                <h4>lavender</h4>
-                <p>Il reste 4 unités</p>
+                <h4 class="font-semibold text-sm text-[#18382B]">lavender</h4>
+                <p class="my-2 font-medium text-sm text-[#65736A]">
+                  Il reste 4 unités
+                </p>
               </div>
-              <button>Restocke</button>
+              <button class="font-semibold text-base text-[#14532D]">
+                Restocke
+              </button>
             </div>
           </div>
           <div>
             <img src="" alt="" />
-            <div>
+            <div class="flex justify-between items-center">
               <div>
-                <h4>lavender</h4>
-                <p>Il reste 4 unités</p>
+                <h4 class="font-semibold text-sm text-[#18382B]">lavender</h4>
+                <p class="my-2 font-medium text-sm text-[#65736A]">
+                  Il reste 4 unités
+                </p>
               </div>
-              <button>Restocke</button>
+              <button class="font-semibold text-base text-[#14532D]">
+                Restocke
+              </button>
             </div>
           </div>
-          <a href="#">Voir les stocks faibles</a>
+          <div class="flex justify-center relative lg:-bottom-15">
+            <a href="#" class="font-semibold text-base text-[#14532D]"
+              >Voir les stocks faibles</a
+            >
+          </div>
         </article>
         <!-- <article id="RecentActivity">
           <h3>Stock réapprovisionné</h3>
@@ -330,8 +355,65 @@
           <h3>Plant details updated</h3>
           <p>Monstera · 180.00 DH<span>1 H ago</span></p>
         </article> -->
-        <script src="js/app.js" type="module"></script>
+      </section>
+
+      <section id="Modal" class="hidden right-0 m-2 p-10 border-1 rounded-2xl md:w-[70vw] lg:w-[50vw] md:right-30 lg:right-70 absolute bg-white top-20">
+        <div class="flex justify-between">
+            <p class="text-base font-semibold text-[#14532D]"><i class="fa-solid fa-leaf text-[#14532D]"></i> · Inventaire</p>
+            <button id="closeModal" type="button" class="cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            
+        </div>
+        <h2 class="font-bold text-3xl text-[#18382B] mt-5">Ajouter une nouvelle plante</h2>
+        <p class="font-normal text-xl text-[#65736A] mt-2 mb-8">Un petit détail maintenant. Un inventaire plus sain par la suite.</p>
+
+        <form id="plantInformation" class="flex flex-col">
+            
+            <label class="font-medium text-[#18382B] text-base" for="PlantName">Nom de la Plante:</label>
+            <input class="py-2 pl-5 rounded-xl border-1 mb-5" type="text" id="PlantName" placeholder="e.g. Rosemary">
+
+            <label class="font-medium text-[#18382B] text-base" for="ScientificName">Nom scientifique</label>
+            <input class="py-2 pl-5 rounded-xl border-1 mb-5" type="text" id="ScientificName" placeholder="e.g. Salvia rosmarinus">
+
+            <label class="font-medium text-[#18382B] text-base" for="selectCategory">Categorie</label>
+            <select class="py-2 pl-5 rounded-xl border-1 mb-5" name="category" id="selectCategory" aria-placeholder="select category">
+                <option value="Aromatique">Aromatique</option>
+                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+                <option value="Succulente">Succulente</option>
+                <option value="Plante ornementale">Plante ornementale</option>
+            </select>
+            <p class="font-medium text-[#18382B] text-base mb-5">Exposition</p>
+            <div class="expositionList grid grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+                <input class="hidden checkboxIput" type="radio" name="Exposition" id="Ombre" value="Ombre">
+                <label class="expositionLabel py-3 px-5 border-1 rounded-xl flex justify-center items-center" for="Ombre">Ombre</label>
+
+                <input class="hidden checkboxIput" type="radio" name="Exposition" id="PleinSoleil" value="Plein soleil">
+                <label class="expositionLabel py-3 px-5 border-1 rounded-xl flex justify-center items-center" for="PleinSoleil">Plein soleil</label>
+
+                <input class="hidden checkboxIput" type="radio" name="Exposition" id="Mi-ombre" value="Mi-ombre">
+                <label class="expositionLabel py-3 px-5 border-1 rounded-xl flex justify-center items-center" for="Mi-ombre">Mi-ombre</label>
+
+                <input class="hidden checkboxIput" type="radio" name="Exposition" id="LumiereIndirecte" value="Lumière indirecte">
+                <label class="expositionLabel py-3 px-5 border-1 rounded-xl flex justify-center items-center" for="LumiereIndirecte">Lumière indirecte</label>
+            </div>
+
+                <label class="font-medium text-[#18382B] text-base" for="Quantity">Quantity:</label>
+                <input class="py-2 pl-5 rounded-xl border-1 mb-5" type="number" min="0" id="Quantity" placeholder="0">
+
+                <label class="font-medium text-[#18382B] text-base" for="Prixunitaire">Prix ​​unitaire (DH):</label>
+                <input class="py-2 pl-5 rounded-xl border-1 mb-5 " type="text" id="Prixunitaire" placeholder="0.00">                    
+
+                <label class="font-medium text-[#18382B] text-base" for="imageUrl">URL de l’image (facultatif)</label>
+                <input type="url" class="py-2 pl-5 rounded-xl border-1 mb-5 " id="imageUrl" placeholder="https://example.com/plant.jpg">                
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <button class="lg:col-span-1 bg-gray-200 py-2.5 rounded-xl font-semibold text-xl cursor-pointer" type="button" id="cancel">Annuler</button>
+                <button class="lg:col-span-2 bg-red-500 py-2.5 rounded-xl font-semibold text-xl text-white cursor-pointer" type="button" id="AddPlant">Ajouter</button>
+            </div>
+        </form>
       </section>
     </main>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
+    <script src="js/app.js" type="module"></script>
   </body>
 </html>
