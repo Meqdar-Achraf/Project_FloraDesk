@@ -10,6 +10,8 @@ const modal = document.getElementById('Modal')
 const formulaire = document.getElementById('plantInformation')
 const AddButton = document.getElementById('AddPlant')
 const checkBoxes = document.querySelectorAll('.checkboxIput')
+const nouvellePlante = {}
+
 
 let plants = []
 let idPlant
@@ -43,6 +45,7 @@ function displayPlantsCard(data){
     displayReference(data)
     displayQuantityGlobale(data)
     displayValeurFinanciere(data)
+    ModifyEvent(data)
 }
 
 function Cardimage(plant){
@@ -137,16 +140,6 @@ function displayValeurFinanciere(data){
     ValeurFinanciere.textContent = `${inventoryValue} DH`
 }
 
-// display weather 
-// async function getWeather(){
-//     const response = await fetch('https://open-meteo.com/en/docs?latitude=33.5883&longitude=-7.6114&hourly=wind_speed_10m#location_and_time')
-//     if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`)
-//     // const data = await response.json()
-//     console.log(response)
-//     // console.log(data)
-// } 
-// getWeather()
-
 
 // recherche , filrage , tri
 function RacherchePlante(Plants){
@@ -227,12 +220,14 @@ function QuantitySort(plants){
 // show && close modal
 function closeModal(button){
     document.getElementById(button).addEventListener('click', ()=>{
-        modal.classList.add('hidden')
+        modal.close()
     })
 }
 function openModal(button){
     document.getElementById(button).addEventListener('click', event=>{
-        modal.classList.remove('hidden')
+        modal.showModal()
+        changeModal('AddPlant','Modifier','ModifyTitle','AddTitle')
+
     })
 }
 openModal('AjouterPlante')
@@ -241,21 +236,22 @@ closeModal('AddPlant')
 closeModal('closeModal')
 
 // ajouter plante
-function NewPlant(){
-    const nouvellePlante = {}
-    nouvellePlante.name = formulaire.PlantName.value
-    nouvellePlante.scientificName = formulaire.ScientificName.value
-    nouvellePlante.category = formulaire.selectCategory.value
-    nouvellePlante.price = Number(formulaire.Prixunitaire.value)
-    nouvellePlante.quantity = Number(formulaire.Quantity.value)
-    nouvellePlante.image = formulaire.imageUrl
-    nouvellePlante.exposition = selectExposition()
+function PlantValues(plantObject){
+    plantObject.name = formulaire.PlantName.value
+    plantObject.scientificName = formulaire.ScientificName.value
+    plantObject.category = formulaire.selectCategory.value
+    plantObject.price = Number(formulaire.Prixunitaire.value)
+    plantObject.quantity = Number(formulaire.Quantity.value)
+    plantObject.image = formulaire.image.value
+    plantObject.exposition = selectExposition()
     return nouvellePlante
 }
 
 AddButton.addEventListener('click', ()=>{
-    plants.push(NewPlant())
+    plants.push(PlantValues(nouvellePlante))
+    Succes()
     displayPlantsCard(plants)
+
 })
 
 selectExposition()
@@ -282,7 +278,6 @@ function deletevent(plants){
     deleteButtons.forEach(button=>{
        button.addEventListener('click', event =>{
         idPlant = event.target.dataset.plant
-            // deletePlant(plants)
         confirmation(plants)
         }) 
     })
@@ -293,7 +288,8 @@ function confirmation(plants){
       title: "Alert ",
       text: "Vouillez confirmer cette operation ?",
       icon: "warning",
-      confirmButton :"btn btn-success"
+      confirmButton :"btn btn-success",
+      showCancelButton: true
     })
     .then(result => {
         if(result.isConfirmed){
@@ -301,8 +297,61 @@ function confirmation(plants){
         plants.splice(index, 1)
         cradContainer.replaceChildren()
         displayPlantsCard(plants)
+        Succes()
         }
     })
 }
 
+function Succes(){
+        Swal.fire({
+      title: "Success",
+      icon: "success",
+    })
+}
+
+// modification 
+function changeModal(fbutton,sbutton,ftitle,stitle){
+    const Button = document.getElementById(fbutton)
+    const secButton = document.getElementById(sbutton)
+    const Title = document.getElementById(ftitle)
+    const SecTitle = document.getElementById(stitle)
+    Button.classList.remove('hidden')
+    secButton.classList.add('hidden')
+    Title.classList.add('hidden')
+    SecTitle.classList.remove('hidden')
+}
+
+function ModifyEvent(plants){
+    const ModificationButtons = document.querySelectorAll('.modPlant')
+    ModificationButtons.forEach(button=>{
+        button.addEventListener('click', event => {
+            const plant = plants.find(plant => plant.id == event.target.dataset.plant)
+            modal.showModal()
+            changeModal('Modifier','AddPlant','AddTitle','ModifyTitle')
+            fillModal(plant)
+            modifyPlant(plant, plants)
+        })
+    })
+}
+function modifyPlant(plant,data){
+    document.getElementById('Modifier').addEventListener('click', ()=>{
+        PlantValues(plant)
+        modal.close()
+        cradContainer.replaceChildren()
+        displayPlantsCard(data)
+        Succes()
+    }) 
+}
+
+function fillModal(plant){
+    formulaire.PlantName.value = plant.name
+    formulaire.ScientificName.value = plant.scientificName
+    formulaire.selectCategory.value = plant.category 
+    formulaire.Prixunitaire.value = plant.price
+    formulaire.Quantity.value = plant.quantity 
+    formulaire.image.value = plant.image
+    checkBoxes.forEach(radio => {
+    if(radio.value == plant.exposition){radio.nextElementSibling.classList.add('bg-[#EDF5E8]', 'border-2', 'font-bold', 'text-base')}
+    })
+}
 
