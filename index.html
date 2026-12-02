@@ -148,33 +148,34 @@
         id="weatherSection"
         class="bg-[#EDF4E8] rounded-xl py-4 px-7 mb-5"
       >
-        <form class="mb-5">
+        <form class="mb-5 grid grid-cols-1 md:grid-cols-3 gap-5">
           <input
             type="search"
             id="searchCity"
             placeholder="Rechercher une ville"
-            class="p-2 pl-7 border-1 rounded-xl w-80 bg-white"
+            class="p-2 pl-7 border-1 rounded-xl bg-white md:col-span-2"
           />
+          <button type="button" class=" text-white font-medium text-xl bg-[#14532D] rounded-xl px-7 py-3 cursor-pointer" id="Rechercherity"><i class="fa-solid fa-arrows-rotate"></i>Rechercher</button>
         </form>
         <article class="grid grid-cols-1 lg:grid-cols-3 lg:items-center">
           <div class="lg:col-span-1 mb-5 lg:mb-0">
             <h4 class="font-semibold text-sm text-[#14532D]">
-              <span id="city">BENI MELLAL</span>· LIVE WEATHER
+              <span id="city" class="capitalize">BENI MELLAL</span> · LIVE WEATHER
             </h4>
             <div class="flex items-center gap-5 my-2">
-              <p class="font-medium text-2xl text-[#14532D] leading-[145%]">
+              <p id="Temperature" class="font-medium text-2xl text-[#14532D] leading-[145%]">
                 24°
               </p>
               <div>
-                <h3 class="text-sm text-[#18382B] font-semibold">Sunny</h3>
-                <p class="font-normal text-sm text-[#65736A]">
+                <h3 id="skyCondition" class="text-sm text-[#18382B] font-semibold">Sunny</h3>
+                <p id="feelsLike" class="font-normal text-sm text-[#65736A]">
                   Feels like 25°C
                 </p>
               </div>
             </div>
             <div class="font-normal text-sm text-[#65736A] leading-[145%]">
-              <i class="fa-solid fa-wind"></i> <span>12 km/h</span>
-              <i class="fa-solid fa-droplet"></i> <span>précipitations</span>
+              <i class="fa-solid fa-wind"></i> <span id="wind"></span>
+              <i class="fa-solid fa-droplet"></i> <span id="precipitation">précipitations</span>
             </div>
           </div>
           <div
@@ -184,11 +185,11 @@
               <i class="fa-solid fa-leaf text-[#14532D]"></i>
             </div>
             <div>
-              <p class="font-semibold text-[#14532D] text-xl leading-[145%]">
+              <p id="Overview" class="font-semibold text-[#14532D] text-xl leading-[145%]">
                 Une journée ensoleillée. Accordez un peu plus d’attention à vos
                 plantes.
               </p>
-              <p class="font-normal text-base text-[#65736A] leading-[145%]">
+              <p id="entretienmsg" class="font-normal text-base text-[#65736A] leading-[145%]">
                 Vérifiez l’humidité du sol avant d’arroser. Éloignez les plantes
                 d’intérieur fragiles du soleil direct de l’après-midi et arrosez
                 les herbes aromatiques tôt.
@@ -254,6 +255,28 @@
           id="inventaire-Plantes"
           class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
         >
+          <article id="plantCard" class="shadow shadow-lg bg-white rounded-2xl shadow shadow-lg shadow-red-500">
+            <div>
+              <img src="image.webp" alt="" class="rounded-t-xl" />
+            </div>
+            <div class="pt-2 px-2">
+              <p class="flex justify-between font-semibold text-[#18382B] text-xl ">Aloe Vera <span class="font-medium text-[#44634E] text-base px-2 bg-[#EFF5EB] rounded-xl">Aromatique</span></p>
+              <h4 class="font-normal text-[#65736A] text-base my-2 flex justify-between">Aloe barbadensis miller 
+              </h4>
+              <div class="flex justify-between ">
+                <p class="font-normal text-[#65736A] text-sm flex flex-col">En stocke: <span class="font-medium text-[#18382B] text-xl">25 Unités <i class="fa-solid fa-triangle-exclamation text-red-500"></i></span></p>
+                <p class="font-normal text-[#65736A] text-sm flex flex-col">Price / Unité: <span class="font-medium text-[#18382B] text-xl">50.00 DH</span></p>
+              </div>
+              <div class="my-2 grid grid-cols-3 gap-3">
+                <button type="button" class="col-span-2 bg-sky-500 rounded-xl py-2">
+                  <i class="fa-solid fa-pen"></i> Modifier
+                </button>
+                <button type="button" class="col-span-1 bg-red-500 rounded-xl py-2">
+                  <i class="fa-regular fa-trash-can"></i> supprimer
+                </button>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -370,13 +393,13 @@
         <form id="plantInformation" class="flex flex-col">
             
             <label class="font-medium text-[#18382B] text-base" for="PlantName">Nom de la Plante:</label>
-            <input class="py-2 pl-5 rounded-xl border-1 mb-5" type="text" id="PlantName" placeholder="e.g. Rosemary">
+            <input class="py-2 pl-5 rounded-xl border-1 mb-5" type="text" id="PlantName" placeholder="e.g. Rosemary" required>
 
             <label class="font-medium text-[#18382B] text-base" for="ScientificName">Nom scientifique</label>
-            <input class="py-2 pl-5 rounded-xl border-1 mb-5" type="text" id="ScientificName" placeholder="e.g. Salvia rosmarinus">
+            <input class="py-2 pl-5 rounded-xl border-1 mb-5" type="text" id="ScientificName" placeholder="e.g. Salvia rosmarinus" required>
 
             <label class="font-medium text-[#18382B] text-base" for="selectCategory">Categorie</label>
-            <select class="py-2 pl-5 rounded-xl border-1 mb-5" name="category" id="selectCategory" aria-placeholder="select category">
+            <select class="py-2 pl-5 rounded-xl border-1 mb-5" name="category" id="selectCategory" aria-placeholder="select category" required>
                 <option value="Aromatique">Aromatique</option>
                 <option value="Plante d'intérieur">Plante d'intérieur</option>
                 <option value="Arbre fruitier">Arbre fruitier</option>
@@ -399,10 +422,10 @@
             </div>
 
                 <label class="font-medium text-[#18382B] text-base" for="Quantity">Quantity:</label>
-                <input class="py-2 pl-5 rounded-xl border-1 mb-5" type="number" min="0" id="Quantity" placeholder="0">
+                <input class="py-2 pl-5 rounded-xl border-1 mb-5" type="number" min="0" id="Quantity" placeholder="0" required>
 
                 <label class="font-medium text-[#18382B] text-base" for="Prixunitaire">Prix ​​unitaire (DH):</label>
-                <input class="py-2 pl-5 rounded-xl border-1 mb-5 " type="text" id="Prixunitaire" placeholder="0.00">                    
+                <input class="py-2 pl-5 rounded-xl border-1 mb-5 " type="text" id="Prixunitaire" placeholder="0.00" required>                    
 
                 <label class="font-medium text-[#18382B] text-base" for="image">URL de l’image (facultatif)</label>
                 <input type="text" class="py-2 pl-5 rounded-xl border-1 mb-5 " id="image" placeholder="https://example.com/plant.jpg">                
@@ -410,7 +433,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 <button class="lg:col-span-1 bg-gray-200 py-2.5 rounded-xl font-semibold text-xl cursor-pointer" type="button" id="cancel">Annuler</button>
                 <button class="lg:col-span-2 bg-sky-500 py-2.5 rounded-xl font-semibold text-xl text-white cursor-pointer" type="button" id="AddPlant">Ajouter</button>
-                <button class="hidden lg:col-span-2 bg-yellow-500 py-2.5 rounded-xl font-semibold text-xl text-white cursor-pointer" type="button" id="Modifier">Modiffier</button>
+                <button class="hidden lg:col-span-2 bg-yellow-500 py-2.5 rounded-xl font-semibold text-xl text-white cursor-pointer" type="submit" id="Modifier">Modiffier</button>
             </div>
         </form>
       </dialog>
