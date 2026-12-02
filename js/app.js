@@ -16,8 +16,8 @@ let idPlant
 
 
 // recuperation des donnees
-async function getdata(){
-await fetch("../data/plants.json")
+function getdata(){
+     fetch("../data/plants.json")
     .then(response => {
         if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`)
         return response.json()})
@@ -28,9 +28,6 @@ await fetch("../data/plants.json")
         RacherchePlante(plants)
         categoryFilter(plants)
         selectSortType(plants)
-        // displayReference(plants)
-        // displayQuantityGlobale(plants)
-        // displayValeurFinanciere(plants)
     })
     .catch((error)=>console.error(error.message))
 }
@@ -286,22 +283,26 @@ function deletevent(plants){
        button.addEventListener('click', event =>{
         idPlant = event.target.dataset.plant
             // deletePlant(plants)
-    const index = plants.findIndex(plant => plant.id === idPlant)
-    plants.splice(index, 1)
-    cradContainer.replaceChildren()
-    displayPlantsCard(plants)
+        confirmation(plants)
         }) 
     })
 }
 
-function deletePlant(plants){
-    const index = plants.findIndex(plant => plant.id === idPlant)
-    plants.splice(index, 1)
-    cradContainer.replaceChildren()
-    displayPlantsCard(plants)
-    // displayReference(plants)
-    // displayQuantityGlobale(plants)
-    // displayValeurFinanciere(plants)
-    
+function confirmation(plants){
+    Swal.fire({
+      title: "Alert ",
+      text: "Vouillez confirmer cette operation ?",
+      icon: "warning",
+      confirmButton :"btn btn-success"
+    })
+    .then(result => {
+        if(result.isConfirmed){
+        const index = plants.findIndex(plant => plant.id === idPlant)
+        plants.splice(index, 1)
+        cradContainer.replaceChildren()
+        displayPlantsCard(plants)
+        }
+    })
 }
+
 
