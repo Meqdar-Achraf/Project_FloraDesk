@@ -10,11 +10,19 @@ const modal = document.getElementById('Modal')
 const formulaire = document.getElementById('plantInformation')
 const AddButton = document.getElementById('AddPlant')
 const checkBoxes = document.querySelectorAll('.checkboxIput')
+const city = document.getElementById('searchCity')
+const rechercheity = document.getElementById('Rechercherity')
 const nouvellePlante = {}
 
+const nameRegax = /^[a-zA-Z]*[A-Za-z][^-]$/
+const scientNameRegax = /^[a-zA-Z]*[A-Za-z][^-]$/
 
 let plants = []
 let idPlant
+let plantToModify
+let weatherMessage
+let condition
+let messageTitle
 
 
 // recuperation des donnees
@@ -45,7 +53,7 @@ function displayPlantsCard(data){
     displayReference(data)
     displayQuantityGlobale(data)
     displayValeurFinanciere(data)
-    ModifyEvent(data)
+    modifyPlant(data)
 }
 
 function Cardimage(plant){
@@ -100,7 +108,15 @@ function PlantStockInfo(plant){
     const unityPrice = document.createElement('span')
     unityPrice.classList.add('font-medium', 'text-[#18382B]', 'text-xl')
     unityPrice.textContent = `${plant.price} DH`
+    
+    const alert = document.createElement('i')
+    alert.classList.add('fa-solid','fa-triangle-exclamation', 'text-yellow-500')
 
+    if (plant.quantity <= 5){
+        StockUnities.appendChild(alert)
+        StockUnities.classList.add('border-2', 'border-red-200', 'rounded-lg', 'px-5')
+
+    }
     StockPrice.appendChild(unityPrice)
     StockDetails.append(StockQuantity, StockPrice)
     return StockDetails
@@ -142,6 +158,7 @@ function displayValeurFinanciere(data){
 
 
 // recherche , filrage , tri
+
 function RacherchePlante(Plants){
     searchPlantInput.addEventListener('input', event=>{
         const searchResult = Plants.filter(plant => plant.name.toLowerCase().includes(event.target.value.toLowerCase()) || plant.scientificName.toLowerCase().includes(event.target.value.toLowerCase())) 
@@ -325,17 +342,17 @@ function ModifyEvent(plants){
     const ModificationButtons = document.querySelectorAll('.modPlant')
     ModificationButtons.forEach(button=>{
         button.addEventListener('click', event => {
-            const plant = plants.find(plant => plant.id == event.target.dataset.plant)
+            plantToModify = plants.find(plant => plant.id == event.target.dataset.plant)
             modal.showModal()
             changeModal('Modifier','AddPlant','AddTitle','ModifyTitle')
-            fillModal(plant)
-            modifyPlant(plant, plants)
+            fillModal(plantToModify)
         })
     })
 }
-function modifyPlant(plant,data){
+function modifyPlant(data){
+    ModifyEvent(data)
     document.getElementById('Modifier').addEventListener('click', ()=>{
-        PlantValues(plant)
+        PlantValues(plantToModify)
         modal.close()
         cradContainer.replaceChildren()
         displayPlantsCard(data)
@@ -355,3 +372,82 @@ function fillModal(plant){
     })
 }
 
+// display weather
+getCity()
+function getCity(){
+    rechercheity.addEventListener('click', ()=>{
+        fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city.value}&count=1`)
+        .then(response=> response.json())
+        
+        .then(res => 
+            res.results)
+        .then(result=>{
+            const {country_code: country, name: cityName, latitude: latitude, longitude: longitude} = result[0]
+            getWeatherData(latitude,longitude,cityName)
+        })
+        
+    })
+}
+
+async function getWeatherData(latitude, longitude,city){
+    const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=apparent_temperature,weather_code,temperature_2m,wind_speed_10m,precipitation,is_day,rain,relative_humidity_2m&timezone=auto`)
+    const data = await response.json()
+    weatherCardInfo(data,city)
+    console.log(data)
+
+}
+
+function weatherCardInfo(weather,city){
+    skycondition(weather.current.weather_code)
+    document.getElementById('city').textContent = `${city}`
+    document.getElementById('Temperature').textContent = `${weather.current.temperature_2m} ${weather.current_units.temperature_2m}`
+    document.getElementById('wind').textContent = `${weather.current.wind_speed_10m} ${weather.current_units.wind_speed_10m}`
+    document.getElementById('feelsLike').textContent = `Feels like ${weather.current.apparent_temperature} ${weather.current_units.apparent_temperature}`
+    document.getElementById('precipitation').textContent = `précipitations ${weather.current.precipitation} ${weather.current_units.precipitation}`
+    document.getElementById('skyCondition').textContent = `${condition}`
+    document.getElementById('entretienmsg').textContent = weatherMessage
+    document.getElementById('Overview').textContent = messageTitle
+}
+
+function skycondition(code){
+    if(code == 0 || code == 1){
+        messageTitle = 'Une journée ensoleillée. Accordez un peu plus d’attention à vos plantes.'
+        weatherMessage = 'Vérifiez l’humidité du sol avant d’arroser. Éloignez les plantes d’intérieur fragiles du soleil direct de l’après-midi et arrosez les herbes aromatiques tôt.'
+        condition =  'Ensoleillé';
+    }
+    else if(code == 2 || code == 3){
+        messageTitle = 'Une journée nuageuse mais douce. Vos plantes profitent d’une lumière tamisée idéale.'
+        weatherMessage = 'L’évaporation est plus lente qu’en plein soleil : touchez la terre en surface avant d’ajouter de l’eau. C’est le moment parfait pour vaporiser légèrement le feuillage des plantes tropicales.'
+        condition =  'Partiellement nuageux';
+    }
+    else if(code == 48 || code == 45 ){
+        messageTitle = 'Une journée brumeuse et humide. L’air ambiant est déjà chargé en eau.'
+        weatherMessage = 'Réduisez les arrosages aujourd’hui pour éviter l’excès d’humidité au niveau des racines. Assurez une bonne aération autour de vos plantes d’intérieur pour prévenir l’apparition de moisissures.'
+        condition =  'Brouillard '
+    }
+    else if(code ==51 || code ==53 || code >= 55 && code <= 57){
+        messageTitle = 'Une journée sous une pluie fine. La nature se charge d’hydrater vos espaces extérieurs.'
+        weatherMessage = 'Laissez vos plantes d’extérieur profiter de cette eau douce, mais videz les soucoupes si l’eau stagne. Pour vos plantes d’intérieur, gardez votre rythme habituel tout en surveillant la luminosité plus faible.'
+        condition =  'Pluie fine'
+    }
+    else if(code ==61 || code ==63 || code >= 65 && code <= 67 ){
+        messageTitle = 'Une journée pluvieuse. Vos plantes d’extérieur reçoivent un arrosage généreux.'
+        weatherMessage = 'Suspendre tout arrosage en extérieur est recommandé aujourd’hui. Vérifiez que les pots sur le balcon ou le rebord de fenêtre drainent bien l’excès d’eau afin de protéger les racines.'
+        condition =  'Averses '
+    }
+    else if(code ==80 || code ==81 || code == 82){
+        messageTitle = 'Une journée pluvieuse. Vos plantes d’extérieur reçoivent un arrosage généreux.'
+        weatherMessage = 'Suspendre tout arrosage en extérieur est recommandé aujourd’hui. Vérifiez que les pots sur le balcon ou le rebord de fenêtre drainent bien l’excès d’eau afin de protéger les racines.'
+        condition =  'Pluie'
+    }
+    else if(code ==71|| code == 73 ||code == 75||code == 77||code== 85||code== 86){
+        messageTitle = 'Une journée froide et hivernale. Vos plantes entrent en période de repos et demandent de la douceur.'
+        weatherMessage = 'Protégez les pots extérieurs les plus sensibles du gel et rentrez les espèces fragiles. À l’intérieur, éloignez vos plantes des courants d’air froid et des radiateurs trop secs.'
+        condition =  'Neige'
+    }
+    else if(code ==95 || code ==96 || code == 99){
+        messageTitle = 'Une journée orageuse. Le vent et les fortes pluies peuvent fragiliser vos cultures.'
+        weatherMessage = 'Mettez à l’abri les plantes en pot légères, les jeunes pousses et les tiges hautes pour éviter qu’elles ne cassent. Attendez le retour au calme avant de vérifier l’état du terreau.'
+        condition =  'Orage'
+    }
+}
