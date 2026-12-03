@@ -13,10 +13,11 @@ const AddButton = document.getElementById('AddPlant')
 const checkBoxes = document.querySelectorAll('.checkboxIput')
 const city = document.getElementById('searchCity')
 const rechercheity = document.getElementById('Rechercherity')
-const nouvellePlante = {}
+let nouvellePlante = {}
 
 const nameRegax = /^[a-zA-Z]*[A-Za-z][^-]$/
 const scientNameRegax = /^[a-zA-Z]*[A-Za-z][^-]$/
+const quantityPrixRegax = /^\d+$/
 
 let plants = []
 let idPlant
@@ -50,7 +51,6 @@ function displayPlantsCard(data){
         article.append(Cardimage(plant), CardInfo(plant))
         cradContainer.appendChild(article)
     });
-    deletevent(data)
     displayReference(data)
     displayQuantityGlobale(data)
     displayValeurFinanciere(data)
@@ -147,7 +147,6 @@ function CardButton(plant){
 // display statistics
 function displayReference(data){
     const refernces = new Set(data.map(plant=> plant.id))
-    console.log(refernces)
     TotalReferences.textContent = refernces.size
 }
 
@@ -161,7 +160,6 @@ function displayValeurFinanciere(data){
     const inventoryValue = data.reduce((value, plant)=> value + (plant.quantity * plant.price), 0)
     ValeurFinanciere.textContent = `${inventoryValue} DH`
 }
-
 
 // recherche , filrage , tri
 function RacherchePlante(Plants){
@@ -253,7 +251,7 @@ function openModal(button){
 }
 openModal('AjouterPlante')
 closeModal('cancel')
-closeModal('AddPlant')
+// closeModal('AddPlant')
 closeModal('closeModal')
 
 // ajouter plante
@@ -265,13 +263,20 @@ function PlantValues(plantObject){
     plantObject.quantity = Number(formulaire.Quantity.value)
     plantObject.image = formulaire.image.value
     plantObject.exposition = selectExposition()
-    return nouvellePlante
+    return plantObject
 }
 
 AddButton.addEventListener('click', ()=>{
-    plants.push(PlantValues(nouvellePlante))
-    Succes()
-    displayPlantsCard(plants)
+    nouvellePlante.id = `plt-${Date.now()}`
+    if(RegaxApplication()){
+        plants.push(PlantValues(nouvellePlante))
+        nouvellePlante = {}
+        Succes()
+        displayPlantsCard(plants)
+        formulaire.reset()
+        console.log(plants)
+    }
+    console.log(plants)
 
 })
 
@@ -355,15 +360,15 @@ function ModifyEvent(plants){
 }
 function modifyPlant(data){
     ModifyEvent(data)
-    document.getElementById('Modifier').addEventListener('click', ()=>{
-        PlantValues(plantToModify)
+    document.getElementById('Modifier').addEventListener('click', event=>{
+        // event.preventDefault()
+        plantToModify = PlantValues(plantToModify)
         modal.close()
         cradContainer.replaceChildren()
         displayPlantsCard(data)
         Succes()
     }) 
 }
-
 function fillModal(plant){
     formulaire.PlantName.value = plant.name
     formulaire.ScientificName.value = plant.scientificName
@@ -467,7 +472,6 @@ function plantHorsStock(plants){
 
 
 // no resultats trouver
-
 function zeroResults(search){
     const zerocard = document.createElement('div')
     zerocard.classList.add('md:col-span-2', 'lg:col-span-3', 'border-2', 'border-[#E2E8DF]', 'rounded-2xl', 'h-50', 'flex', 'flex-col', 'gap-5', 'items-center', 'justify-center')
@@ -480,4 +484,36 @@ function zeroResults(search){
 
     zerocard.append(title, paragraphe)
     return zerocard
+}
+
+
+function RegaxApplication(){
+    if(!nameRegax.test(formulaire.PlantName.value)){
+        formulaire.PlantName.classList.add('border-2', 'border-red-500')
+        return false
+    }
+    else if(nameRegax.test(formulaire.PlantName.value)){
+        formulaire.PlantName.classList.remove( 'border-red-500')
+    }
+    if(!scientNameRegax.test(formulaire.ScientificName.value)){
+        formulaire.ScientificName.classList.add('border-2', 'border-red-500')
+        return false
+    }
+    else if(nameRegax.test(formulaire.PlantName.value)){
+        formulaire.ScientificName.classList.remove( 'border-red-500')
+    }
+    if(!quantityPrixRegax.test(formulaire.Prixunitaire)){
+        formulaire.Prixunitaire.classList.add('border-2', 'border-red-500')
+        return false
+    }
+    else if(nameRegax.test(formulaire.PlantName.value)){
+        formulaire.Prixunitaire.classList.remove( 'border-red-500')
+    }
+    if(!quantityPrixRegax.test(formulaire.Quantity)){
+        formulaire.Quantity.classList.add('border-2', 'border-red-500')
+        return false        
+    }
+    else if(nameRegax.test(formulaire.PlantName.value)){
+        formulaire.Quantity.classList.remove( 'border-red-500')
+    }
 }
