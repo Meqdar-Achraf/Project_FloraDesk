@@ -2,6 +2,7 @@ getdata()
 const cradContainer = document.getElementById('inventaire-Plantes')
 const TotalReferences = document.getElementById('TotalReferences')
 const QuantityGlobale = document.getElementById('QuantityGlobale')
+const outofStock = document.getElementById('outOfStock')
 const ValeurFinanciere = document.getElementById('ValeurFinanciere')
 const searchPlantInput = document.getElementById('searchPlant')
 const Categoryfilter = document.getElementById('plantCategory')
@@ -54,6 +55,7 @@ function displayPlantsCard(data){
     displayQuantityGlobale(data)
     displayValeurFinanciere(data)
     modifyPlant(data)
+    plantHorsStock(data)
 }
 
 function Cardimage(plant){
@@ -144,12 +146,16 @@ function CardButton(plant){
 
 // display statistics
 function displayReference(data){
-    TotalReferences.textContent = data.length
+    const refernces = new Set(data.map(plant=> plant.id))
+    console.log(refernces)
+    TotalReferences.textContent = refernces.size
 }
 
 function displayQuantityGlobale(data){
     const quantity = data.reduce((cum , plant)=> cum + plant.quantity , 0)
+     
     QuantityGlobale.textContent = quantity
+    outofStock.textContent = `${plantHorsStock(data).length} références nécessitent une attention`
 }
 function displayValeurFinanciere(data){
     const inventoryValue = data.reduce((value, plant)=> value + (plant.quantity * plant.price), 0)
@@ -158,12 +164,11 @@ function displayValeurFinanciere(data){
 
 
 // recherche , filrage , tri
-
 function RacherchePlante(Plants){
     searchPlantInput.addEventListener('input', event=>{
         const searchResult = Plants.filter(plant => plant.name.toLowerCase().includes(event.target.value.toLowerCase()) || plant.scientificName.toLowerCase().includes(event.target.value.toLowerCase())) 
-        if(!searchResult.length) console.log('nothing')
         cradContainer.replaceChildren()
+        if(!searchResult.length)  cradContainer.appendChild(zeroResults(event.target.value))
         displayPlantsCard(searchResult)
     })
 }
@@ -174,8 +179,7 @@ function categoryFilter(plants){
                 if(event.target.value === 'all') return plants
                 return plant.category.toLowerCase() == (event.target.value.toLowerCase())
             })
-        if(!filterResult.length) console.log('nothing')
-        cradContainer.replaceChildren()
+        cradContainer.replaceChildren()          
         displayPlantsCard(filterResult)
     })
 }
@@ -450,4 +454,30 @@ function skycondition(code){
         weatherMessage = 'Mettez à l’abri les plantes en pot légères, les jeunes pousses et les tiges hautes pour éviter qu’elles ne cassent. Attendez le retour au calme avant de vérifier l’état du terreau.'
         condition =  'Orage'
     }
+}
+
+// calcule de plantes hors stock
+
+function plantHorsStock(plants){
+    const HorsStock = plants.filter(plant => plant.quantity <= 5)
+    return HorsStock;
+}
+
+
+
+
+// no resultats trouver
+
+function zeroResults(search){
+    const zerocard = document.createElement('div')
+    zerocard.classList.add('md:col-span-2', 'lg:col-span-3', 'border-2', 'border-[#E2E8DF]', 'rounded-2xl', 'h-50', 'flex', 'flex-col', 'gap-5', 'items-center', 'justify-center')
+    const title = document.createElement('h2')
+    title.classList.add('font-extrabold', 'text-2xl')
+    const paragraphe = document.createElement('p')
+    paragraphe.classList.add('font-semibold', 'text-base', 'px-10', 'text-center')
+    title.textContent = 'Oops!'
+    paragraphe.textContent = `Nous avons trouvé 0 résultat pour votre recherche « ${search} »`
+
+    zerocard.append(title, paragraphe)
+    return zerocard
 }
