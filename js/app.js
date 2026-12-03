@@ -13,6 +13,9 @@ const AddButton = document.getElementById('AddPlant')
 const checkBoxes = document.querySelectorAll('.checkboxIput')
 const city = document.getElementById('searchCity')
 const rechercheity = document.getElementById('Rechercherity')
+const mobileNabBarre = document.getElementById('mobileNav')
+const weatherInfo = document.getElementById('weatherInfo')
+
 let nouvellePlante = {}
 
 const nameRegax = /^[a-zA-Z]*[A-Za-z][^-]$/
@@ -56,6 +59,7 @@ function displayPlantsCard(data){
     displayValeurFinanciere(data)
     modifyPlant(data)
     plantHorsStock(data)
+    deletevent(data)
 }
 
 function Cardimage(plant){
@@ -167,6 +171,10 @@ function RacherchePlante(Plants){
         const searchResult = Plants.filter(plant => plant.name.toLowerCase().includes(event.target.value.toLowerCase()) || plant.scientificName.toLowerCase().includes(event.target.value.toLowerCase())) 
         cradContainer.replaceChildren()
         if(!searchResult.length)  cradContainer.appendChild(zeroResults(event.target.value))
+        categoryFilter(searchResult)
+        selectSortType(searchResult)
+        Categoryfilter.selectedIndex = 0
+        SortBy.selectedIndex = 0
         displayPlantsCard(searchResult)
     })
 }
@@ -177,7 +185,8 @@ function categoryFilter(plants){
                 if(event.target.value === 'all') return plants
                 return plant.category.toLowerCase() == (event.target.value.toLowerCase())
             })
-        cradContainer.replaceChildren()          
+        cradContainer.replaceChildren()
+        selectSortType(filterResult)          
         displayPlantsCard(filterResult)
     })
 }
@@ -211,7 +220,6 @@ function selectSortType(plants){
 function namesortA_Z(plants){
     plants.sort((PlantA, PlantB) => PlantA.name.localeCompare(PlantB.name))
         cradContainer.replaceChildren()
-
     displayPlantsCard(plants)
 }
 function namesortZ_A(plants){
@@ -268,15 +276,16 @@ function PlantValues(plantObject){
 
 AddButton.addEventListener('click', ()=>{
     nouvellePlante.id = `plt-${Date.now()}`
+    console.log(RegaxApplication())
     if(RegaxApplication()){
         plants.push(PlantValues(nouvellePlante))
         nouvellePlante = {}
         Succes()
+        modal.close()
         displayPlantsCard(plants)
         formulaire.reset()
         console.log(plants)
     }
-    console.log(plants)
 
 })
 
@@ -385,6 +394,8 @@ function fillModal(plant){
 getCity()
 function getCity(){
     rechercheity.addEventListener('click', ()=>{
+        loader().classList.remove('hidden')
+        weatherInfo.classList.add('hidden')
         fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city.value}&count=1`)
         .then(response=> response.json())
         
@@ -401,8 +412,9 @@ function getCity(){
 async function getWeatherData(latitude, longitude,city){
     const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=apparent_temperature,weather_code,temperature_2m,wind_speed_10m,precipitation,is_day,rain,relative_humidity_2m&timezone=auto`)
     const data = await response.json()
+    document.getElementById('meteoArticle').firstElementChild.remove()
+    weatherInfo.classList.remove('hidden')
     weatherCardInfo(data,city)
-    console.log(data)
 
 }
 
@@ -492,28 +504,43 @@ function RegaxApplication(){
         formulaire.PlantName.classList.add('border-2', 'border-red-500')
         return false
     }
-    else if(nameRegax.test(formulaire.PlantName.value)){
-        formulaire.PlantName.classList.remove( 'border-red-500')
-    }
-    if(!scientNameRegax.test(formulaire.ScientificName.value)){
+    else if(!scientNameRegax.test(formulaire.ScientificName.value)){
         formulaire.ScientificName.classList.add('border-2', 'border-red-500')
         return false
     }
-    else if(nameRegax.test(formulaire.PlantName.value)){
-        formulaire.ScientificName.classList.remove( 'border-red-500')
-    }
-    if(!quantityPrixRegax.test(formulaire.Prixunitaire)){
+    else if(!quantityPrixRegax.test(Number(formulaire.Prixunitaire.value))){
         formulaire.Prixunitaire.classList.add('border-2', 'border-red-500')
         return false
     }
-    else if(nameRegax.test(formulaire.PlantName.value)){
-        formulaire.Prixunitaire.classList.remove( 'border-red-500')
-    }
-    if(!quantityPrixRegax.test(formulaire.Quantity)){
+    else if(!quantityPrixRegax.test(formulaire.Quantity.value)){
         formulaire.Quantity.classList.add('border-2', 'border-red-500')
         return false        
     }
-    else if(nameRegax.test(formulaire.PlantName.value)){
+    if(nameRegax.test(formulaire.PlantName.value) || nameRegax.test(formulaire.PlantName.value) || quantityPrixRegax.test(Number(formulaire.Prixunitaire.value)) || quantityPrixRegax.test(formulaire.Quantity.value)){
+        formulaire.PlantName.classList.remove( 'border-red-500')
+        formulaire.ScientificName.classList.remove( 'border-red-500')
+        formulaire.Prixunitaire.classList.remove( 'border-red-500')
         formulaire.Quantity.classList.remove( 'border-red-500')
+        return true
     }
 }
+
+function displaymenu(){
+    document.getElementById('menu').addEventListener('click', ()=>{
+    if(mobileNabBarre.classList.contains('hidden')){
+        mobileNabBarre.classList.remove('hidden')
+    }else{
+        mobileNabBarre.classList.add('hidden')
+    }
+    })
+}
+displaymenu()
+
+
+function loader(){
+    const loader = document.createElement('div')
+    loader.classList.add('hidden','w-10', 'h-10', 'border-4', 'border-t-blue-500', 'border-gray-300', 'rounded-full', 'animate-spin', 'my-10', 'ml-20')
+    document.getElementById('meteoArticle').insertBefore(loader,weatherInfo)
+    return loader
+}
+
