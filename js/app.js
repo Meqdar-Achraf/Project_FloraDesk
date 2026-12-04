@@ -1,4 +1,4 @@
-getdata()
+const localStoragePlants = localStorage.getItem("plants")
 const cradContainer = document.getElementById('inventaire-Plantes')
 const TotalReferences = document.getElementById('TotalReferences')
 const QuantityGlobale = document.getElementById('QuantityGlobale')
@@ -16,35 +16,36 @@ const rechercheity = document.getElementById('Rechercherity')
 const mobileNabBarre = document.getElementById('mobileNav')
 const weatherInfo = document.getElementById('weatherInfo')
 
-let nouvellePlante = {}
 
-const nameRegax = /^[a-zA-Z]*[A-Za-z][^-]$/
-const scientNameRegax = /^[a-zA-Z]*[A-Za-z][^-]$/
+const nameRegax = /^[a-zA-Z]+(?: [a-zA-Z]+)?$/
+const scientNameRegax = /^[a-zA-Z]+(?: [a-zA-Z]+)?$/
 const quantityPrixRegax = /^\d+$/
 
-let plants = []
+let plants = JSON.parse(localStoragePlants)
 let idPlant
 let plantToModify
 let weatherMessage
 let condition
 let messageTitle
+let nouvellePlante = {}
 
 
 // recuperation des donnees
-function getdata(){
-     fetch("../data/plants.json")
-    .then(response => {
-        if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`)
-        return response.json()})
-    .then(data => { plants = [...data.plants]; return plants})
-    .then(plants => {
+getdata()
+async function getdata(){
+    try {
+        if (!plants){
+            const response = await fetch("../data/plants.json")
+            if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`)
+            const data = await response.json()
+            plants = [...data.plants]
+        }
         console.log(plants[1])
         displayPlantsCard(plants)
         RacherchePlante(plants)
         categoryFilter(plants)
-        selectSortType(plants)
-    })
-    .catch((error)=>console.error(error.message))
+        selectSortType(plants) 
+    } catch (error){console.error(error.message)}
 }
 
 function displayPlantsCard(data){
@@ -54,12 +55,18 @@ function displayPlantsCard(data){
         article.append(Cardimage(plant), CardInfo(plant))
         cradContainer.appendChild(article)
     });
+    // if(data == plants) {
+    //     deletevent(data)
+    //     modifyPlant(data)
+    // }
     displayReference(data)
     displayQuantityGlobale(data)
     displayValeurFinanciere(data)
-    modifyPlant(data)
     plantHorsStock(data)
-    deletevent(data)
+    deletevent(plants)
+    modifyPlant(plants)
+    localStorage.setItem("plants", JSON.stringify(plants))
+
 }
 
 function Cardimage(plant){
@@ -323,7 +330,6 @@ function confirmation(plants){
       title: "Alert ",
       text: "Vouillez confirmer cette operation ?",
       icon: "warning",
-      confirmButton :"btn btn-success",
       showCancelButton: true
     })
     .then(result => {
@@ -368,7 +374,7 @@ function ModifyEvent(plants){
     })
 }
 function modifyPlant(data){
-    ModifyEvent(data)
+    ModifyEvent(data) 
     document.getElementById('Modifier').addEventListener('click', event=>{
         // event.preventDefault()
         plantToModify = PlantValues(plantToModify)
@@ -412,7 +418,7 @@ function getCity(){
 async function getWeatherData(latitude, longitude,city){
     const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=apparent_temperature,weather_code,temperature_2m,wind_speed_10m,precipitation,is_day,rain,relative_humidity_2m&timezone=auto`)
     const data = await response.json()
-    document.getElementById('meteoArticle').firstElementChild.remove()
+    if (document.getElementById('meteoArticle').firstElementChild.id == 'loader') document.getElementById('meteoArticle').firstElementChild.remove()
     weatherInfo.classList.remove('hidden')
     weatherCardInfo(data,city)
 
@@ -536,11 +542,21 @@ function displaymenu(){
 }
 displaymenu()
 
-
 function loader(){
     const loader = document.createElement('div')
+    loader.setAttribute('id', 'loader')
     loader.classList.add('hidden','w-10', 'h-10', 'border-4', 'border-t-blue-500', 'border-gray-300', 'rounded-full', 'animate-spin', 'my-10', 'ml-20')
     document.getElementById('meteoArticle').insertBefore(loader,weatherInfo)
     return loader
 }
+
+const Youssoufiacity = {
+    latitude:32.24634,
+    longitude:-8.52941,
+    name:'Youssoufia'
+}
+getWeatherData(Youssoufiacity.latitude, Youssoufiacity.longitude, Youssoufiacity.name)
+
+
+
 
