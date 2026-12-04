@@ -397,19 +397,28 @@ function fillModal(plant){
 
 // display weather
 getCity()
-function getCity(){
-    rechercheity.addEventListener('click', ()=>{
+async function getCity(){
+    rechercheity.addEventListener('click', async ()=>{
         loader().classList.remove('hidden')
         weatherInfo.classList.add('hidden')
-        fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city.value}&count=1`)
-        .then(response=> response.json())
-        
-        .then(res => 
-            res.results)
-        .then(result=>{
-            const {country_code: country, name: cityName, latitude: latitude, longitude: longitude} = result[0]
+        try {
+           const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city.value}&count=1`) 
+            if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`)
+            const data = await response.json()
+            const resultat = data.results
+            const {country_code: country, name: cityName, latitude: latitude, longitude: longitude} = resultat[0]
             getWeatherData(latitude,longitude,cityName)
-        })
+        }catch (error){console.error(error)}
+        
+
+    //     .then(response=> response.json())
+        
+    //     .then(res => 
+    //         res.results)
+    //     .then(result=>{
+    //         const {country_code: country, name: cityName, latitude: latitude, longitude: longitude} = result[0]
+    //         getWeatherData(latitude,longitude,cityName)
+    //     })
         
     })
 }
