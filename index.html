@@ -195,10 +195,6 @@
       <section id="inventaire">
         <h2 class="font-semibold text-2xl text-[#18382B] leading-[145%]">
           Inventaire des plantes:
-          <span
-            class="font-medium text-base text-[#44634E] px-3 py-1 bg-[#E9F0E5] rounded-xl"
-            >25 pantes</span
-          >
         </h2>
         <form
           class="my-10 grid gap-5 grid-cols-1 md:grid-cols-6 lg:grid-cols-12"
@@ -262,93 +258,51 @@
           <h3 class="font-semibold text-xl text-[#18382B]">
             Stock par catégorie
           </h3>
-          <p class="my-5 font-medium text-sm text-[#65736A]">156 Unités</p>
-
           <div class="grid grid-cols-3 gap-5 items-center">
             <p class="my-2 font-medium text-sm text-[#65736A]">Aromatique</p>
-            <div id="aromaticpercent" class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
+            <div class="col-span-2 w-[100%] border-1 rounded-full"><div id="aromaticpercent" class="bg-sky-500 rounded-full h-3"></div></div>
+            
           </div>
           <div class="grid grid-cols-3 gap-5 items-center">
             <p class="my-2 font-medium text-sm text-[#65736A]">
               Plante d'intérieur
             </p>
-            <div id="indorpercent" class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
+            <div class="col-span-2 w-[100%] border-1 rounded-full"><div id="indoorpercent" class="bg-sky-500 rounded-full h-3"></div></div>
+            
           </div>
           <div class="grid grid-cols-3 gap-5 items-center">
             <p class="my-5 font-medium text-sm text-[#65736A]">
               Arbre fruitier
             </p>
-            <div id="fruitierpercent" class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
+            <div class="col-span-2 w-[100%] border-1 rounded-full"><div id="fruitierpercent" class="bg-sky-500 rounded-full h-3"></div></div>
+            
           </div>
           <div class="grid grid-cols-3 gap-5 items-center">
             <p class="my-2 font-medium text-sm text-[#65736A]">Succulente</p>
-            <div id="secculentepercent" class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
+            <div class="col-span-2 w-[100%] border-1 rounded-full"><div id="secculentepercent" class="bg-sky-500 rounded-full h-3"></div></div>
+            
           </div>
           <div class="grid grid-cols-3 gap-5 items-center">
             <p class="my-2 font-medium text-sm text-[#65736A]">
               Plante ornementale
             </p>
-            <div id="ornementalepercent" class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
+            <div class="col-span-2 w-[100%] border-1 rounded-full"><div id="ornementalepercent" class="bg-sky-500 rounded-full h-3"></div></div>
+            
           </div>
         </article>
         <article
           id="criticalStock"
-          class="bg-white p-5 rounded-2xl shadow shadow-lg"
+          class="overflow-y-auto bg-white p-5 rounded-2xl shadow shadow-lg h-100"
         >
           <h3 class="font-semibold text-xl text-[#18382B]">
             Needs your attention
-            <span
-              class="font-medium text-sm text-red-500 bg-red-100 p-2 px-3 rounded-full"
-              >2</span
-            >
           </h3>
           <p class="my-5 font-medium text-sm text-[#65736A]">
             Réapprovisionnez les plantes dont le stock est de 5 unités ou moins.
           </p>
-          <div>
-            <img src="" alt="" />
-            <div class="flex justify-between items-center">
-              <div>
-                <h4 class="font-semibold text-sm text-[#18382B]">lavender</h4>
-                <p class="my-2 font-medium text-sm text-[#65736A]">
-                  Il reste 4 unités
-                </p>
-              </div>
-              <button class="font-semibold text-base text-[#14532D]">
-                Restocke
-              </button>
-            </div>
-          </div>
-          <div>
-            <img src="" alt="" />
-            <div class="flex justify-between items-center">
-              <div>
-                <h4 class="font-semibold text-sm text-[#18382B]">lavender</h4>
-                <p class="my-2 font-medium text-sm text-[#65736A]">
-                  Il reste 4 unités
-                </p>
-              </div>
-              <button class="font-semibold text-base text-[#14532D]">
-                Restocke
-              </button>
-            </div>
-          </div>
-          <div class="flex justify-center relative lg:-bottom-15">
-            <a href="#" class="font-semibold text-base text-[#14532D]"
-              >Voir les stocks faibles</a
-            >
+          <div id="horstockcontainer" class="flex flex-col gap-5">          
           </div>
         </article>
-        <!-- <article id="RecentActivity">
-          <h3>Stock réapprovisionné</h3>
-          <p>Aloe Vera · +24 Unité <span>12 min ago</span></p>
-
-          <h3>Quick sale recorded</h3>
-          <p>Basil · −3 units <span>12 min ago</span></p>
-
-          <h3>Plant details updated</h3>
-          <p>Monstera · 180.00 DH<span>1 H ago</span></p>
-        </article> -->
       </section>
 
       <dialog id="Modal" class=" right-0 m-[auto] p-10 border-1 rounded-2xl  bg-white">
@@ -365,7 +319,6 @@
             
             <label class="font-medium text-[#18382B] text-base" for="PlantName">Nom de la Plante:</label>
             <input class="py-2 pl-5 rounded-xl border-1 " type="text" id="PlantName" placeholder="e.g. Rosemary" required>
-            <!-- <div class="text-red-500 mb-5">Invalide format</div> -->
 
             <label class="font-medium text-[#18382B] text-base" for="ScientificName">Nom scientifique</label>
             <input class="py-2 pl-5 rounded-xl border-1 mb-5" type="text" id="ScientificName" placeholder="e.g. Salvia rosmarinus" required>
@@ -413,5 +366,6 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
     <script src="js/app.js" type="module"></script>
     <script src="js/menu.js" type="module"></script>
+    <script src="js/analyses.js" type="module"></script>
   </body>
 </html>
