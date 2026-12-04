@@ -16,7 +16,7 @@
   <body class="lg:grid lg:grid-cols-24">
     <aside
       id="sideBar"
-      class="bg-[#103f29] text-white px-7 py-2 lg:pt-10 lg:col-span-5 flex justify-between items-center lg:block"
+      class=" w-[100vw] lg:w-[20vw] fixed lg:static bg-[#103f29] text-white px-7 py-2 lg:pt-10 lg:col-span-5 flex justify-between items-center lg:block"
     >
       <h1 class="font-bold text-2xl lg:mb-20">
         <i class="fa-solid fa-leaf text-[#7EE3A2]"></i>Flora<span
@@ -24,35 +24,27 @@
           >Desk</span
         >
       </h1>
-      <button type="button" id="menu" class="hover:cursor-pointer lg:hidden">
-        <i class="fa-solid fa-bolt"></i>
+      <button type="button" id="menu" class="hover:cursor-pointer  lg:hidden">
+        <i class="fa-solid fa-ellipsis-vertical"></i>
       </button>
 
       <p class="hidden lg:block text-[#A4BFAD] mb-3">espace de travail</p>
-      <ul class="mb-10 hidden lg:block">
-        <li class="p-5 bg-[#2C6243] rounded-xl text-lg font-semibold">
-          <a href="#Dashboard" class="flex gap-1.5 items-center"
-            ><i class="fa-solid fa-table-cells-large text-[#B5F5CC]"></i>Tableau
-            de bord</a
-          >
-        </li>
-        <li class="p-5 rounded-xl text-lg font-semibold">
-          <a href="#weatherSection" class="flex gap-1.5 items-center"
-            ><i class="fa-regular fa-sun text-[#B5F5CC]"></i>météo</a
-          >
-        </li>
-        <li class="p-5 rounded-xl text-lg font-semibold">
-          <a href="#inventaire" class="flex gap-1.5 items-center"
-            ><i class="fa-solid fa-box-open text-[#B5F5CC]"></i>Inventaire</a
-          >
-        </li>
-        <li class="p-5 rounded-xl text-lg font-semibold">
-          <a href="#analysesBoursières" class="flex gap-1.5 items-center"
-            ><i class="fa-solid fa-bolt text-[#B5F5CC]"></i>Quick Sales</a
-          >
-        </li>
+      <ul id="menuList" class="mb-10 hidden lg:block">
+        <button id="Dashboardmenu" class=" flex gap-1.5 items-center size-full p-4 group font-semibold rounded-2xl hover:bg-[#2C6243] hover:shadow-inner focus:bg-[#2C6243] focus:text-white text-white">
+            <i class="fa-solid fa-table-cells-large text-[#B5F5CC]"></i>Tableau
+            de bord
+        </button>
+        <button id="weathermenu" class=" flex gap-1.5 items-center size-full p-4 group font-semibold rounded-2xl hover:bg-[#2C6243] hover:shadow-inner focus:bg-[#2C6243] focus:text-white text-white">
+            <i class="fa-regular fa-sun text-[#B5F5CC] scroll-smooth"></i>météo
+        </button>
+        <button id="inventairemenu" class=" flex gap-1.5 items-center size-full p-4 group font-semibold rounded-2xl hover:bg-[#2C6243] hover:shadow-inner focus:bg-[#2C6243] focus:text-white text-white">
+            <i class="fa-solid fa-box-open text-[#B5F5CC] scroll-smooth"></i>Inventaire
+        </button>
+        <button id="analysesBoursièresmenu" class=" flex gap-1.5 items-center size-full p-4 group font-semibold rounded-2xl hover:bg-[#2C6243] hover:shadow-inner focus:bg-[#2C6243] focus:text-white text-white">
+            <i class="fa-solid fa-bolt text-[#B5F5CC] scroll-smooth"></i>Quick Sales
+        </button>
       </ul>
-      <div class="hidden lg:block bg-[#194A31] px-2.5 py-6">
+      <div id="menuStatus" class="hidden lg:block bg-[#194A31] px-2.5 py-6 rounded-2xl">
         <i class="fa-brands fa-pagelines text-[#A2E7B7] text-3xl"></i>
         <p class="font-medium">Un peu d’attention. Beaucoup de croissance.</p>
         <p class="text-[#B8D0C0] font-normal">
@@ -61,8 +53,9 @@
       </div>
     </aside>
 
-    <main class="px-10 pt-5 bg-[#F8FAF5] lg:col-span-19">
-      <h4 class="text-[#65736A] font-medium text-sm mb-10">
+
+    <main class="px-10 lg:pt-5 bg-[#F8FAF5] lg:col-span-19">
+      <h4 class="pt-20 text-[#65736A] font-medium text-sm mb-10">
         WorkSpace/ <span>tableau de bord</span>
       </h4>
 
@@ -116,7 +109,7 @@
               id="QuantityGlobale"
               class="font-semibold text-[#18382B] leading-[110%] text-2xl"
             ></h3>
-            <p class="font-normal text-[#A54826] leading-[145%]">
+            <p id="outOfStock" class="font-normal text-[#A54826] leading-[145%]">
               2 références nécessitent une attention
             </p>
           </div>
@@ -157,8 +150,8 @@
           />
           <button type="button" class=" text-white font-medium text-xl bg-[#14532D] rounded-xl px-7 py-3 cursor-pointer" id="Rechercherity"><i class="fa-solid fa-arrows-rotate"></i>Rechercher</button>
         </form>
-        <article class="grid grid-cols-1 lg:grid-cols-3 lg:items-center">
-          <div class="lg:col-span-1 mb-5 lg:mb-0">
+        <article id="meteoArticle" class="grid grid-cols-1 lg:grid-cols-3 lg:items-center">
+          <div id="weatherInfo" class="lg:col-span-1 mb-5 lg:mb-0">
             <h4 class="font-semibold text-sm text-[#14532D]">
               <span id="city" class="capitalize">BENI MELLAL</span> · LIVE WEATHER
             </h4>
@@ -255,28 +248,6 @@
           id="inventaire-Plantes"
           class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
         >
-          <article id="plantCard" class="shadow shadow-lg bg-white rounded-2xl shadow shadow-lg shadow-red-500">
-            <div>
-              <img src="image.webp" alt="" class="rounded-t-xl" />
-            </div>
-            <div class="pt-2 px-2">
-              <p class="flex justify-between font-semibold text-[#18382B] text-xl ">Aloe Vera <span class="font-medium text-[#44634E] text-base px-2 bg-[#EFF5EB] rounded-xl">Aromatique</span></p>
-              <h4 class="font-normal text-[#65736A] text-base my-2 flex justify-between">Aloe barbadensis miller 
-              </h4>
-              <div class="flex justify-between ">
-                <p class="font-normal text-[#65736A] text-sm flex flex-col">En stocke: <span class="font-medium text-[#18382B] text-xl">25 Unités <i class="fa-solid fa-triangle-exclamation text-red-500"></i></span></p>
-                <p class="font-normal text-[#65736A] text-sm flex flex-col">Price / Unité: <span class="font-medium text-[#18382B] text-xl">50.00 DH</span></p>
-              </div>
-              <div class="my-2 grid grid-cols-3 gap-3">
-                <button type="button" class="col-span-2 bg-sky-500 rounded-xl py-2">
-                  <i class="fa-solid fa-pen"></i> Modifier
-                </button>
-                <button type="button" class="col-span-1 bg-red-500 rounded-xl py-2">
-                  <i class="fa-regular fa-trash-can"></i> supprimer
-                </button>
-              </div>
-            </div>
-          </article>
         </div>
       </section>
 
@@ -295,29 +266,29 @@
 
           <div class="grid grid-cols-3 gap-5 items-center">
             <p class="my-2 font-medium text-sm text-[#65736A]">Aromatique</p>
-            <div class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
+            <div id="aromaticpercent" class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
           </div>
           <div class="grid grid-cols-3 gap-5 items-center">
             <p class="my-2 font-medium text-sm text-[#65736A]">
               Plante d'intérieur
             </p>
-            <div class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
+            <div id="indorpercent" class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
           </div>
           <div class="grid grid-cols-3 gap-5 items-center">
             <p class="my-5 font-medium text-sm text-[#65736A]">
               Arbre fruitier
             </p>
-            <div class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
+            <div id="fruitierpercent" class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
           </div>
           <div class="grid grid-cols-3 gap-5 items-center">
             <p class="my-2 font-medium text-sm text-[#65736A]">Succulente</p>
-            <div class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
+            <div id="secculentepercent" class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
           </div>
           <div class="grid grid-cols-3 gap-5 items-center">
             <p class="my-2 font-medium text-sm text-[#65736A]">
               Plante ornementale
             </p>
-            <div class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
+            <div id="ornementalepercent" class="col-span-2 w-[100%] bg-sky-500 rounded-full h-3"></div>
           </div>
         </article>
         <article
@@ -393,13 +364,14 @@
         <form id="plantInformation" class="flex flex-col">
             
             <label class="font-medium text-[#18382B] text-base" for="PlantName">Nom de la Plante:</label>
-            <input class="py-2 pl-5 rounded-xl border-1 mb-5" type="text" id="PlantName" placeholder="e.g. Rosemary" required>
+            <input class="py-2 pl-5 rounded-xl border-1 " type="text" id="PlantName" placeholder="e.g. Rosemary" required>
+            <!-- <div class="text-red-500 mb-5">Invalide format</div> -->
 
             <label class="font-medium text-[#18382B] text-base" for="ScientificName">Nom scientifique</label>
             <input class="py-2 pl-5 rounded-xl border-1 mb-5" type="text" id="ScientificName" placeholder="e.g. Salvia rosmarinus" required>
 
             <label class="font-medium text-[#18382B] text-base" for="selectCategory">Categorie</label>
-            <select class="py-2 pl-5 rounded-xl border-1 mb-5" name="category" id="selectCategory" aria-placeholder="select category" required>
+            <select class="py-2 pl-5 rounded-xl border-1 mb-5" name="category" id="selectCategory" required>
                 <option value="Aromatique">Aromatique</option>
                 <option value="Plante d'intérieur">Plante d'intérieur</option>
                 <option value="Arbre fruitier">Arbre fruitier</option>
@@ -425,7 +397,7 @@
                 <input class="py-2 pl-5 rounded-xl border-1 mb-5" type="number" min="0" id="Quantity" placeholder="0" required>
 
                 <label class="font-medium text-[#18382B] text-base" for="Prixunitaire">Prix ​​unitaire (DH):</label>
-                <input class="py-2 pl-5 rounded-xl border-1 mb-5 " type="text" id="Prixunitaire" placeholder="0.00" required>                    
+                <input class="py-2 pl-5 rounded-xl border-1 mb-5 " type="number" id="Prixunitaire" placeholder="0.00" required>                    
 
                 <label class="font-medium text-[#18382B] text-base" for="image">URL de l’image (facultatif)</label>
                 <input type="text" class="py-2 pl-5 rounded-xl border-1 mb-5 " id="image" placeholder="https://example.com/plant.jpg">                
@@ -433,12 +405,13 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 <button class="lg:col-span-1 bg-gray-200 py-2.5 rounded-xl font-semibold text-xl cursor-pointer" type="button" id="cancel">Annuler</button>
                 <button class="lg:col-span-2 bg-sky-500 py-2.5 rounded-xl font-semibold text-xl text-white cursor-pointer" type="button" id="AddPlant">Ajouter</button>
-                <button class="hidden lg:col-span-2 bg-yellow-500 py-2.5 rounded-xl font-semibold text-xl text-white cursor-pointer" type="submit" id="Modifier">Modiffier</button>
+                <button class="hidden lg:col-span-2 bg-yellow-500 py-2.5 rounded-xl font-semibold text-xl text-white cursor-pointer" type="button" id="Modifier">Modiffier</button>
             </div>
         </form>
       </dialog>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
     <script src="js/app.js" type="module"></script>
+    <script src="js/menu.js" type="module"></script>
   </body>
 </html>
