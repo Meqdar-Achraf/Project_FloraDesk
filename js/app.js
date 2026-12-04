@@ -13,7 +13,6 @@ const AddButton = document.getElementById('AddPlant')
 const checkBoxes = document.querySelectorAll('.checkboxIput')
 const city = document.getElementById('searchCity')
 const rechercheity = document.getElementById('Rechercherity')
-const mobileNabBarre = document.getElementById('mobileNav')
 const weatherInfo = document.getElementById('weatherInfo')
 
 
@@ -530,17 +529,6 @@ function RegaxApplication(){
         return true
     }
 }
-
-function displaymenu(){
-    document.getElementById('menu').addEventListener('click', ()=>{
-    if(mobileNabBarre.classList.contains('hidden')){
-        mobileNabBarre.classList.remove('hidden')
-    }else{
-        mobileNabBarre.classList.add('hidden')
-    }
-    })
-}
-displaymenu()
 
 function loader(){
     const loader = document.createElement('div')
