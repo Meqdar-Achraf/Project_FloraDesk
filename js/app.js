@@ -20,7 +20,7 @@ const nameRegax = /^[a-zA-Z]+(?: [a-zA-Z]+)?$/
 const scientNameRegax = /^[a-zA-Z]+(?: [a-zA-Z]+)?$/
 const quantityPrixRegax = /^\d+$/
 
-let plants = JSON.parse(localStoragePlants)
+export let plants = JSON.parse(localStoragePlants)
 let idPlant
 let plantToModify
 let weatherMessage
@@ -54,13 +54,9 @@ function displayPlantsCard(data){
         article.append(Cardimage(plant), CardInfo(plant))
         cradContainer.appendChild(article)
     });
-    // if(data == plants) {
-    //     deletevent(data)
-    //     modifyPlant(data)
-    // }
-    displayReference(data)
-    displayQuantityGlobale(data)
-    displayValeurFinanciere(data)
+    displayReference(plants)
+    displayQuantityGlobale(plants)
+    displayValeurFinanciere(plants)
     plantHorsStock(data)
     deletevent(plants)
     modifyPlant(plants)
@@ -397,29 +393,29 @@ function fillModal(plant){
 
 // display weather
 getCity()
-async function getCity(){
+function getCity(){
     rechercheity.addEventListener('click', async ()=>{
         loader().classList.remove('hidden')
         weatherInfo.classList.add('hidden')
         try {
+
            const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city.value}&count=1`) 
             if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`)
             const data = await response.json()
             const resultat = data.results
             const {country_code: country, name: cityName, latitude: latitude, longitude: longitude} = resultat[0]
             getWeatherData(latitude,longitude,cityName)
-        }catch (error){console.error(error)}
-        
-
-    //     .then(response=> response.json())
-        
-    //     .then(res => 
-    //         res.results)
-    //     .then(result=>{
-    //         const {country_code: country, name: cityName, latitude: latitude, longitude: longitude} = result[0]
-    //         getWeatherData(latitude,longitude,cityName)
-    //     })
-        
+        }catch (error){
+            if (document.getElementById('meteoArticle').firstElementChild.id == 'loader') document.getElementById('meteoArticle').firstElementChild.remove()
+            weatherInfo.classList.remove('hidden')
+            
+            Swal.fire({
+                icon: 'info',
+                title: 'Oops',
+                text: `Nous avons trouvé 0 résultat pour votre recherche « ${city.value} »`
+            })
+            city.value = ''
+            console.error(error)}
     })
 }
 
@@ -489,11 +485,10 @@ function skycondition(code){
 
 // calcule de plantes hors stock
 
-function plantHorsStock(plants){
+export function plantHorsStock(plants){
     const HorsStock = plants.filter(plant => plant.quantity <= 5)
     return HorsStock;
 }
-
 
 
 
@@ -553,6 +548,8 @@ const Youssoufiacity = {
     name:'Youssoufia'
 }
 getWeatherData(Youssoufiacity.latitude, Youssoufiacity.longitude, Youssoufiacity.name)
+
+
 
 
 
