@@ -44,10 +44,29 @@ FloraDesk permettant la centralisation de la gestion des inventaire des pépini�
 - Tri multi-critères : par nom (A-Z / Z-A), par prix (croissant / décroissant) et par quantité en stock.
 - Affichage d'un empty state adapté lorsque l'inventaire est vide ou qu'aucun résultat ne correspond à la recherche.
 
-## 3. Technologies utilisées
+## 4. Technologies utilisées
 
 ### Technologie utilisé
 
-HTML5: Structure et la mise en forme de l'application
-Css(TailWind): Mise en page, styling de page
-JavaScript: logique métier, dynamisation de l'application
+- HTML5: Structure et la mise en forme de l'application.
+- Css(TailWind): Mise en page, styling de page.
+- JavaScript: logique métier, dynamisation de l'application.
+- Git Gestion des versions.
+- Git Pages: déployement de l'application.
+- Open-Meteo API récupération des données météo.
+
+## 5. Structure du projet
+
+```text
+Project_FloraDesk/
+│
+├── README.md
+├── data
+|   └── plants.json
+├── js
+|   ├── app.js
+|   ├── analyses.js
+|   └── menu.js
+└── index.html
+```
+
